@@ -700,21 +700,13 @@ export default class Demo extends Component<Props, State> {
     };
 
     const field = (f: string) =>
-      `width:104px;height:30px;flex:none;border-radius:8px;display:flex;align-items:center;overflow:hidden;background:var(--bg-hover);transition:box-shadow .15s;${
+      `width:104px;height:30px;flex:none;box-sizing:border-box;border-radius:8px;border:1px solid var(--border);display:flex;align-items:center;overflow:hidden;background:var(--bg-muted);transition:box-shadow .15s;${
         S.focus === f
           ? 'box-shadow:0 0 0 1px var(--accent),0 0 0 4px rgba(42,95,214,.15)'
           : 'box-shadow:none'
       }`;
-    const toggle = (on: boolean) => ({
-      track: `width:36px;height:20px;border-radius:10px;flex:none;position:relative;transition:background .2s;background:${on ? 'var(--accent)' : 'var(--border-strong)'}`,
-      knob: `position:absolute;top:2px;left:${on ? 18 : 2}px;width:16px;height:16px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15);transition:left .2s`,
-    });
-    const readTog = toggle(read);
-    const grayTog = toggle(S.gray);
     const selected = !S.inspecting && !!S.sel;
-    const selText = selected
-      ? 'article h1'
-      : t('Pick an element', { context: 'button' });
+    const selText = selected ? 'article h1' : t('Pick anything on the page');
 
     const quote = `margin:4px 0 18px;transition:all .35s${
       qd.bg || at(5)
@@ -911,7 +903,7 @@ export default class Demo extends Component<Props, State> {
           <div class="demo-page-row">
             <div
               class="demo-page"
-              style={`background:${at(1) ? np.bg : 'var(--page-bg)'};filter:${S.gray ? 'grayscale(1)' : 'none'}`}
+              style={`background:${at(1) ? np.bg : 'var(--page-bg)'}`}
             >
               <div
                 data-t="header"
@@ -1184,9 +1176,11 @@ export default class Demo extends Component<Props, State> {
                           <CloseIcon size={11} />
                         </span>
                       )}
-                      <span class="demo-sel-icon">
-                        <ChevronDownIcon />
-                      </span>
+                      {selected && (
+                        <span class="demo-sel-icon">
+                          <ChevronDownIcon />
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -1197,9 +1191,13 @@ export default class Demo extends Component<Props, State> {
                     <span data-t="tab-code" style={tab('code')}>
                       {t('Code')}
                     </span>
-                    <span data-t="tab-presets" style={tab('presets')}>
-                      {t('Presets')}
-                    </span>
+                    {selected && (
+                      <span class="demo-scope">
+                        {t('Only')}
+                        <span class="demo-scope-count">1</span>
+                        <ChevronDownIcon />
+                      </span>
+                    )}
                   </div>
 
                   <div style="flex:1;min-height:0;overflow:hidden;background:var(--bg-muted)">
@@ -1255,6 +1253,26 @@ export default class Demo extends Component<Props, State> {
                             </div>
                           </div>
                           <div class="demo-row">
+                            <span class="demo-label">{t('Weight')}</span>
+                            <div style="display:flex;gap:6px">
+                              <div
+                                class="demo-field"
+                                style="width:104px;padding:0 10px;color:var(--fg-muted)"
+                              >
+                                <span
+                                  class="demo-field-text"
+                                  style={`color:${hasSel ? 'var(--fg-muted)' : 'var(--fg-subtle)'}`}
+                                >
+                                  {hasSel ? t('Bold') : '—'}
+                                </span>
+                                <ChevronDownIcon />
+                              </div>
+                              <div class="demo-seg">
+                                <span class="demo-italic">I</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="demo-row">
                             <span class="demo-label">{t('Line Height')}</span>
                             <div style={field('lh')}>
                               <span style="flex:1;padding:0 10px;font:400 12.5px/1 var(--font-ui);color:var(--fg-subtle)">
@@ -1266,7 +1284,34 @@ export default class Demo extends Component<Props, State> {
                             </div>
                           </div>
                           <div class="demo-row">
-                            <span class="demo-label">{t('Color')}</span>
+                            <span class="demo-label">{t('Case')}</span>
+                            <div
+                              class="demo-seg"
+                              style="font:400 12.5px/1 var(--font-ui)"
+                            >
+                              {['Aa', 'AA', 'aa'].map((c) => (
+                                <span key={c} style="padding:6px 8px">
+                                  {c}
+                                </span>
+                              ))}
+                              <span style="padding:6px 8px">
+                                {
+                                  // i18n: Letter case option: no capitalize, uppercase or lowercase
+                                  t('None')
+                                }
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="demo-card" style="padding:0 14px 8px">
+                          <div style="display:flex;align-items:center;height:42px;font:600 13.5px/1 var(--font-ui);color:var(--fg-secondary)">
+                            <span style="flex:1">{t('Colors')}</span>
+                            <span style="color:var(--fg-muted);display:flex;transform:rotate(180deg)">
+                              <ChevronDownIcon />
+                            </span>
+                          </div>
+                          <div class="demo-row">
+                            <span class="demo-label">{t('Text')}</span>
                             <div data-t="color" style={field('color')}>
                               <span
                                 class="demo-swatch"
@@ -1280,59 +1325,21 @@ export default class Demo extends Component<Props, State> {
                             </div>
                           </div>
                           <div class="demo-row">
-                            <span class="demo-label">{t('Decoration')}</span>
-                            <div
-                              class="demo-seg"
-                              style="font:400 12.5px/1 var(--font-ui)"
-                            >
-                              <span style="padding:6px 8px;text-decoration:underline">
-                                U
+                            <span class="demo-label">{t('Background')}</span>
+                            <div style={field('bg')}>
+                              <span
+                                class="demo-swatch"
+                                style="background:repeating-linear-gradient(135deg,transparent 0 3px,var(--border-strong) 3px 4px)"
+                              />
+                              <span style="flex:1;padding:0 8px;font:400 12px/1 var(--font-mono);color:var(--fg-subtle)">
+                                —
                               </span>
-                              <span style="padding:6px 8px;text-decoration:line-through">
-                                S
-                              </span>
-                              <span style="padding:6px 8px;text-decoration:overline">
-                                A
-                              </span>
-                              <span style="padding:6px 8px">
-                                {
-                                  // i18n: Text decoration option: no underline, strikethrough or overline
-                                  t('None')
-                                }
-                              </span>
-                            </div>
-                          </div>
-                          <div class="demo-row">
-                            <span class="demo-label">{t('Alignment')}</span>
-                            <div class="demo-seg">
-                              {[
-                                'M1 1.5h11M1 5.5h7M1 9.5h9',
-                                'M1 1.5h11M3 5.5h7M2 9.5h9',
-                                'M1 1.5h11M5 5.5h7M3 9.5h9',
-                              ].map((d) => (
-                                <span
-                                  key={d}
-                                  style="padding:6px 9px;display:flex"
-                                >
-                                  <svg
-                                    width="13"
-                                    height="11"
-                                    viewBox="0 0 13 11"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    stroke-width="1.3"
-                                    stroke-linecap="round"
-                                  >
-                                    <path d={d} />
-                                  </svg>
-                                </span>
-                              ))}
                             </div>
                           </div>
                         </div>
                         {[
-                          t('Background'),
-                          t('Box'),
+                          t('Layout'),
+                          t('Border'),
                           t('Effects'),
                           t('More properties'),
                         ].map((g) => (
@@ -1355,42 +1362,6 @@ export default class Demo extends Component<Props, State> {
                           {this.renderLines(codeLines)}
                           {S.lookDone &&
                             this.renderLines(this.lookLines(look.css))}
-                        </div>
-                      </div>
-                    )}
-
-                    {S.tab === 'presets' && (
-                      <div style="padding:12px;display:flex;flex-direction:column;gap:10px">
-                        <div class="demo-card" style="padding:14px 16px">
-                          <div style="display:flex;align-items:center;gap:12px">
-                            <span style="font:600 14px/1.2 var(--font-ui);color:var(--fg)">
-                              {t('Readability')}
-                            </span>
-                            <span style={readTog.track}>
-                              <span style={readTog.knob} />
-                            </span>
-                            <span style="margin-left:auto;font:400 12px/1 var(--font-ui);color:var(--fg-muted)">
-                              {t('Articles only')}
-                            </span>
-                          </div>
-                          <div class="demo-card-body">
-                            {t(
-                              "Turn this site's articles into a clean, distraction-free reading view, with your choice of theme, font, and size.",
-                            )}
-                          </div>
-                        </div>
-                        <div class="demo-card" style="padding:14px 16px">
-                          <div style="display:flex;align-items:center;gap:12px">
-                            <span style="font:600 14px/1.2 var(--font-ui);color:var(--fg)">
-                              {t('Grayscale')}
-                            </span>
-                            <span style={grayTog.track}>
-                              <span style={grayTog.knob} />
-                            </span>
-                          </div>
-                          <div class="demo-card-body">
-                            {t('Apply grayscale to the page.')}
-                          </div>
                         </div>
                       </div>
                     )}

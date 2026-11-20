@@ -390,8 +390,10 @@
 .demo-field {
   height: 30px;
   flex: none;
+  box-sizing: border-box;
   border-radius: 8px;
-  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
   display: flex;
   align-items: center;
 }
@@ -452,11 +454,16 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  height: 40px;
+  height: 36px;
 }
 
 .demo-label {
-  flex: 1;
+  flex: 0 0 92px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
   font: 400 13px/1 var(--font-ui);
   color: var(--fg-secondary);
 }
@@ -473,7 +480,8 @@
   gap: 2px;
   padding: 2px;
   border-radius: 8px;
-  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
   color: var(--fg-muted);
 }
 
@@ -799,4 +807,33 @@
 .demo-pick-card.is-dark .demo-pick-arrow {
   background: #1f2124;
   border-color: #3a3d43;
+}
+
+.demo-scope {
+  align-self: center;
+  margin: 0 -7px 0 auto;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px 0 8px;
+  border-radius: 6px;
+  background: var(--bg-hover);
+  font: 500 12.5px/1 var(--font-ui);
+  color: var(--fg-secondary);
+}
+
+.demo-scope-count {
+  font-weight: 400;
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.demo-italic {
+  width: 26px;
+  padding: 6px 0;
+  text-align: center;
+  font:
+    italic 500 13px/1 Georgia,
+    serif;
 }

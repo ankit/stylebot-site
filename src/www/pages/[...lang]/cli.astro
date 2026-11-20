@@ -7,7 +7,7 @@ import CliCommand from '@/www/components/cli/CliCommand.astro';
 import CliTabs from '@/www/components/cli/CliTabs.astro';
 
 import { CLI_INSTALL } from '@/www/lib/cli';
-import { LINKS, STORES, storeHref } from '@/lib/links';
+import { type Browser, LINKS, STORES, storeHref } from '@/lib/links';
 import { screenshot } from '@/www/lib/screenshots';
 
 import { localeStaticPaths, rich } from '@/i18n';
@@ -19,6 +19,8 @@ import reply from '@/assets/cli/reply.webp';
 export const getStaticPaths = localeStaticPaths;
 
 const { strings, t } = Astro.locals;
+
+const CLI_BROWSERS: Array<Browser> = ['chrome', 'firefox', 'edge'];
 
 const AGENTS = [
   {
@@ -107,14 +109,13 @@ const steps = [
       <h2>{t('Set it up')}</h2>
       <ol class="cli-steps">
         <li>
-          <h3>{t('Install Stylebot for Chrome or Edge')}</h3>
+          <h3>{t('Install Stylebot for Chrome, Firefox or Edge')}</h3>
           <div class="cli-stores">
-            <ButtonLink href={storeHref('chrome', 'cli')} variant="outline">
-              {t('Add to {store}', { store: STORES.chrome.name })}
-            </ButtonLink>
-            <ButtonLink href={storeHref('edge', 'cli')} variant="outline">
-              {t('Add to {store}', { store: STORES.edge.name })}
-            </ButtonLink>
+            {CLI_BROWSERS.map((browser) => (
+              <ButtonLink href={storeHref(browser, 'cli')} variant="outline">
+                {t('Add to {store}', { store: STORES[browser].name })}
+              </ButtonLink>
+            ))}
           </div>
         </li>
         <li>

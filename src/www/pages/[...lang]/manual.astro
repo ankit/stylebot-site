@@ -27,7 +27,7 @@ const toc = Object.entries({
   cli: t('Command line'),
   profiles: t('Profiles'),
   sync: t('Sync and history'),
-  presets: t('Presets'),
+  readability: t('Readability'),
   shortcuts: t('Keyboard shortcuts'),
   urls: t('Where styles apply'),
   help: t('Support'),
@@ -137,6 +137,18 @@ const shortcutGroups = [
                 )}
               />
             </Term>
+            <Term term={t('Which elements change')}>
+              <Fragment
+                set:html={t(
+                  'After you pick an element, choose whether a change applies to <strong>Only</strong> that element, <strong>Similar</strong> ones, or <strong>All</strong> that match.',
+                )}
+              />
+            </Term>
+            <Term term={t('Moving the editor')}>
+              {t(
+                'When the editor is on the page, drag its header to move it and its edges to resize it.',
+              )}
+            </Term>
             <Term term={t('Turning a style off')}>
               <Fragment
                 set:html={rich(
@@ -191,7 +203,7 @@ const shortcutGroups = [
           <p
             set:html={rich(
               t(
-                'The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser. It works in Chrome, Edge and other Chromium browsers. The <a href="{cli}">CLI page</a> walks through setup.',
+                'The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser. It works in Firefox, and in Chrome, Edge and other Chromium browsers. The <a href="{cli}">CLI page</a> walks through setup.',
               ),
               {
                 cli: path(LINKS.cli),
@@ -256,20 +268,13 @@ const shortcutGroups = [
           </Terms>
         </section>
 
-        <section id="presets">
-          <h2>{t('Presets')}</h2>
-          <ul class="bullets">
-            <li
-              set:html={t(
-                "<strong>Readability</strong> turns a site's articles into a clean reading view, with a choice of theme, font, size and width; it leaves pages that aren't articles alone.",
-              )}
-            />
-            <li
-              set:html={t(
-                '<strong>Grayscale</strong> removes color from the site, at any strength.',
-              )}
-            />
-          </ul>
+        <section id="readability">
+          <h2>{t('Readability')}</h2>
+          <p
+            set:html={t(
+              "Turn on <strong>Readability</strong> in the popup to show a site's articles in a clean reading view, with a choice of theme, font, size and width. It leaves pages that aren't articles alone.",
+            )}
+          />
         </section>
 
         <section id="shortcuts">

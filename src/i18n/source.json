@@ -91,18 +91,6 @@
     ]
   },
   {
-    "text": "<strong>Grayscale</strong> removes color from the site, at any strength.",
-    "files": [
-      "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
-    "text": "<strong>Readability</strong> turns a site's articles into a clean reading view, with a choice of theme, font, size and width; it leaves pages that aren't articles alone.",
-    "files": [
-      "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
     "text": "✨ Just make it nice",
     "files": [
       "src/www/components/NotFound.tsx"
@@ -254,9 +242,9 @@
     ]
   },
   {
-    "text": "Alignment",
+    "text": "After you pick an element, choose whether a change applies to <strong>Only</strong> that element, <strong>Similar</strong> ones, or <strong>All</strong> that match.",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/pages/[...lang]/manual.astro"
     ]
   },
   {
@@ -329,17 +317,9 @@
     ]
   },
   {
-    "text": "Apply grayscale to the page.",
-    "files": [
-      "src/www/components/Features.astro",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Articles only",
     "files": [
-      "src/www/components/Features.astro",
-      "src/www/components/demo/Demo.tsx"
+      "src/www/components/Features.astro"
     ]
   },
   {
@@ -422,13 +402,19 @@
     ]
   },
   {
+    "text": "Bold",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
     "text": "Bookings on the first reopened line sold out for the summer within a week. Most passengers are under forty, and many have never taken a sleeper of any kind. Operators say the cabins fill first, then the reclining seats, then the deck.",
     "files": [
       "src/www/components/demo/Demo.tsx"
     ]
   },
   {
-    "text": "Box",
+    "text": "Border",
     "files": [
       "src/www/components/demo/Demo.tsx"
     ]
@@ -477,6 +463,12 @@
       "src/gallery/components/ChangeUsernameDialog.tsx",
       "src/gallery/components/DeleteStyleDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
+    ]
+  },
+  {
+    "text": "Case",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -625,12 +617,6 @@
     ]
   },
   {
-    "text": "Color",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Color palettes",
     "files": [
       "src/www/pages/[...lang]/releases/3.1.astro"
@@ -640,6 +626,12 @@
     "text": "Color palettes and an eyedropper",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
+    ]
+  },
+  {
+    "text": "Colors",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -908,12 +900,6 @@
     "note": "The gallery home page's description in search results. {sites} lists up to three sites, such as “YouTube, Gmail and GitHub”.",
     "files": [
       "functions/_lib/preview.ts"
-    ]
-  },
-  {
-    "text": "Decoration",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -1352,13 +1338,6 @@
     ]
   },
   {
-    "text": "Grayscale",
-    "files": [
-      "src/www/components/Features.astro",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Grouped controls that show the page's own values",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
@@ -1483,7 +1462,7 @@
     ]
   },
   {
-    "text": "Install Stylebot for Chrome or Edge",
+    "text": "Install Stylebot for Chrome, Firefox or Edge",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
     ]
@@ -1612,6 +1591,12 @@
     "text": "Late Edition",
     "files": [
       "src/theme/ThemeMenu.tsx"
+    ]
+  },
+  {
+    "text": "Layout",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -1744,6 +1729,12 @@
     ]
   },
   {
+    "text": "Moving the editor",
+    "files": [
+      "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
     "text": "Much better. The page still doesn’t exist, but at least it looks good now.",
     "files": [
       "src/www/components/NotFound.tsx"
@@ -1850,7 +1841,7 @@
   },
   {
     "text": "None",
-    "note": "Text decoration option: no underline, strikethrough or overline",
+    "note": "Letter case option: no capitalize, uppercase or lowercase",
     "files": [
       "src/www/components/demo/Demo.tsx"
     ]
@@ -1885,6 +1876,12 @@
     "text": "Once it's on, click <strong>Sync Now</strong> in the popup or the Options page to sync your browser's styles with the ones backed up on Google Drive.",
     "files": [
       "src/www/pages/[...lang]/releases/3.1.astro"
+    ]
+  },
+  {
+    "text": "Only",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -2037,16 +2034,15 @@
   },
   {
     "text": "Pick an element",
-    "context": "button",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Pick an element",
     "context": "step",
     "files": [
       "src/www/components/demo/scenes.ts"
+    ]
+  },
+  {
+    "text": "Pick anything on the page",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -2078,14 +2074,6 @@
     "text": "Point at something on the page and change it. Stylebot writes the CSS and loads your style every time you come back.",
     "files": [
       "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
-    "text": "Presets",
-    "files": [
-      "src/www/components/Features.astro",
-      "src/www/components/demo/Demo.tsx",
-      "src/www/pages/[...lang]/manual.astro"
     ]
   },
   {
@@ -2234,13 +2222,8 @@
     "text": "Readability",
     "files": [
       "src/www/components/Features.astro",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Readability and grayscale work on any site, and they stack with your own changes.",
-    "files": [
-      "src/www/components/Features.astro"
+      "src/www/components/demo/Demo.tsx",
+      "src/www/pages/[...lang]/manual.astro"
     ]
   },
   {
@@ -3051,7 +3034,7 @@
     ]
   },
   {
-    "text": "The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser. It works in Chrome, Edge and other Chromium browsers. The <a href=\"{cli}\">CLI page</a> walks through setup.",
+    "text": "The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser. It works in Firefox, and in Chrome, Edge and other Chromium browsers. The <a href=\"{cli}\">CLI page</a> walks through setup.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
     ]
@@ -3338,6 +3321,12 @@
     ]
   },
   {
+    "text": "Turn on <strong>Readability</strong> in the popup to show a site's articles in a clean reading view, with a choice of theme, font, size and width. It leaves pages that aren't articles alone.",
+    "files": [
+      "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
     "text": "Turn on and authorize sync with Google Drive from the Stylebot <strong>Options page</strong>.",
     "files": [
       "src/www/pages/[...lang]/releases/3.1.astro"
@@ -3350,9 +3339,9 @@
     ]
   },
   {
-    "text": "Turn this site's articles into a clean, distraction-free reading view, with your choice of theme, font, and size.",
+    "text": "Turn on Readability in the popup to read a site’s articles in a clean view, without the clutter around them.",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/components/Features.astro"
     ]
   },
   {
@@ -3511,6 +3500,12 @@
     ]
   },
   {
+    "text": "Weight",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
     "text": "Welcome",
     "files": [
       "src/www/pages/[...lang]/welcome.astro"
@@ -3581,7 +3576,19 @@
     ]
   },
   {
+    "text": "When the editor is on the page, drag its header to move it and its edges to resize it.",
+    "files": [
+      "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
     "text": "Where styles apply",
+    "files": [
+      "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
+    "text": "Which elements change",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
     ]

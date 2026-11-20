@@ -42,7 +42,6 @@ export const INIT = {
   h1Size: 32,
   h1Color: null as string | null,
   read: false,
-  gray: false,
   caption: '',
   tab: 'basic',
   focus: null as string | null,
