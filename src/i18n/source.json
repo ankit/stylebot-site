@@ -903,12 +903,6 @@
     ]
   },
   {
-    "text": "Decoration",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Default",
     "context": "font",
     "note": "The font picker's value when no font is set",
@@ -1625,12 +1619,6 @@
     ]
   },
   {
-    "text": "Line Height",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Link",
     "note": "The label above the address of a published style, to share.",
     "files": [
@@ -1847,7 +1835,6 @@
   },
   {
     "text": "None",
-    "note": "Text decoration option: no underline, strikethrough or overline",
     "files": [
       "src/www/components/demo/Demo.tsx"
     ]

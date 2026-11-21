@@ -140,7 +140,6 @@
   "Dark background, warmer text, larger serif body. Ad removed.": "어두운 배경, 따뜻한 글자색, 더 큰 세리프 본문. 광고는 제거했습니다.",
   "Dark mode support": "다크 모드 지원",
   "Dark modes, themes and cleaner layouts for sites like {sites}, made with Stylebot. Install one in a click.": "{sites} 같은 사이트를 위해 Stylebot으로 만든 다크 모드, 테마, 깔끔한 레이아웃입니다. 클릭 한 번으로 설치하세요.",
-  "Decoration": "글자 꾸미기",
   "Default": {
     "font": "기본값",
     "option": "기본값",
@@ -256,7 +255,6 @@
   "Let a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser.": "Claude Code, Codex, Cursor 같은 코딩 에이전트가 브라우저에서 바로 사이트 스타일을 바꾸게 하세요.",
   "Light": "라이트",
   "Light and dark": "밝은 테마와 어두운 테마",
-  "Line Height": "행 높이",
   "Link": "링크",
   "Loading changes…": "변경 사항을 불러오는 중…",
   "Looks good": "좋아요",

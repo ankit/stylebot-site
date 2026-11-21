@@ -140,7 +140,6 @@
   "Dark background, warmer text, larger serif body. Ad removed.": "深色背景、更暖的文字色、更大的襯線內文。已移除廣告。",
   "Dark mode support": "支援深色模式",
   "Dark modes, themes and cleaner layouts for sites like {sites}, made with Stylebot. Install one in a click.": "用 Stylebot 為 {sites} 等網站製作的深色模式、主題和更簡潔的版面。一鍵安裝。",
-  "Decoration": "文字修飾",
   "Default": {
     "font": "預設",
     "option": "預設",
@@ -256,7 +255,6 @@
   "Let a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser.": "讓 Claude Code、Codex、Cursor 等程式設計代理直接在你的瀏覽器中修改網站樣式。",
   "Light": "淺色",
   "Light and dark": "淺色與深色",
-  "Line Height": "行高",
   "Link": "連結",
   "Loading changes…": "正在載入變更…",
   "Looks good": "就用這個",

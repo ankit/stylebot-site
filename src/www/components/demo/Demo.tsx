@@ -1193,7 +1193,7 @@ export default class Demo extends Component<Props, State> {
                   <div style="flex:1;min-height:0;overflow:hidden;background:var(--bg-muted)">
                     {S.tab === 'basic' && (
                       <div
-                        style={`padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .35s;transform:translateY(-${S.basicScroll}px)`}
+                        style={`padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px`}
                       >
                         <div style="display:flex;justify-content:flex-end;gap:6px">
                           <span
@@ -1262,40 +1262,6 @@ export default class Demo extends Component<Props, State> {
                               <div class="demo-seg">
                                 <span class="demo-italic">I</span>
                               </div>
-                            </div>
-                          </div>
-                          <div class="demo-row">
-                            <span class="demo-label">{t('Line Height')}</span>
-                            <div style={field('lh')}>
-                              <span style="flex:1;padding:0 10px;font:400 12.5px/1 var(--font-ui);color:var(--fg-subtle)">
-                                {hasSel
-                                  ? String(Math.round(S.h1Size * 1.15))
-                                  : '—'}
-                              </span>
-                              <span class="demo-unit">px</span>
-                            </div>
-                          </div>
-                          <div class="demo-row">
-                            <span class="demo-label">{t('Decoration')}</span>
-                            <div
-                              class="demo-seg"
-                              style="font:400 12.5px/1 var(--font-ui)"
-                            >
-                              <span style="padding:6px 8px;text-decoration:underline">
-                                U
-                              </span>
-                              <span style="padding:6px 8px;text-decoration:line-through">
-                                S
-                              </span>
-                              <span style="padding:6px 8px;text-decoration:overline">
-                                A
-                              </span>
-                              <span style="padding:6px 8px">
-                                {
-                                  // i18n: Text decoration option: no underline, strikethrough or overline
-                                  t('None')
-                                }
-                              </span>
                             </div>
                           </div>
                           <div class="demo-row">
