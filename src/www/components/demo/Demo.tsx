@@ -1171,16 +1171,6 @@ export default class Demo extends Component<Props, State> {
                       >
                         {selText}
                       </span>
-                      {selected && (
-                        <span class="demo-sel-icon">
-                          <CloseIcon size={11} />
-                        </span>
-                      )}
-                      {selected && (
-                        <span class="demo-sel-icon">
-                          <ChevronDownIcon />
-                        </span>
-                      )}
                     </div>
                   </div>
 
@@ -1202,7 +1192,9 @@ export default class Demo extends Component<Props, State> {
 
                   <div style="flex:1;min-height:0;overflow:hidden;background:var(--bg-muted)">
                     {S.tab === 'basic' && (
-                      <div style="padding:10px 6px 16px;display:flex;flex-direction:column;gap:8px">
+                      <div
+                        style={`padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px;transition:transform .35s;transform:translateY(-${S.basicScroll}px)`}
+                      >
                         <div style="display:flex;justify-content:flex-end;gap:6px">
                           <span
                             class="demo-small-btn"
@@ -1284,6 +1276,29 @@ export default class Demo extends Component<Props, State> {
                             </div>
                           </div>
                           <div class="demo-row">
+                            <span class="demo-label">{t('Decoration')}</span>
+                            <div
+                              class="demo-seg"
+                              style="font:400 12.5px/1 var(--font-ui)"
+                            >
+                              <span style="padding:6px 8px;text-decoration:underline">
+                                U
+                              </span>
+                              <span style="padding:6px 8px;text-decoration:line-through">
+                                S
+                              </span>
+                              <span style="padding:6px 8px;text-decoration:overline">
+                                A
+                              </span>
+                              <span style="padding:6px 8px">
+                                {
+                                  // i18n: Text decoration option: no underline, strikethrough or overline
+                                  t('None')
+                                }
+                              </span>
+                            </div>
+                          </div>
+                          <div class="demo-row">
                             <span class="demo-label">{t('Case')}</span>
                             <div
                               class="demo-seg"
@@ -1294,12 +1309,7 @@ export default class Demo extends Component<Props, State> {
                                   {c}
                                 </span>
                               ))}
-                              <span style="padding:6px 8px">
-                                {
-                                  // i18n: Letter case option: no capitalize, uppercase or lowercase
-                                  t('None')
-                                }
-                              </span>
+                              <span style="padding:6px 8px">{t('None')}</span>
                             </div>
                           </div>
                         </div>

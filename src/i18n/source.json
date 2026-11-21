@@ -903,6 +903,12 @@
     ]
   },
   {
+    "text": "Decoration",
+    "files": [
+      "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
     "text": "Default",
     "context": "font",
     "note": "The font picker's value when no font is set",
@@ -1841,7 +1847,7 @@
   },
   {
     "text": "None",
-    "note": "Letter case option: no capitalize, uppercase or lowercase",
+    "note": "Text decoration option: no underline, strikethrough or overline",
     "files": [
       "src/www/components/demo/Demo.tsx"
     ]
