@@ -127,12 +127,6 @@
     ]
   },
   {
-    "text": "A clean reading view, with your choice of theme, font, and size.",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
     "text": "A cleaner popup",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
@@ -314,12 +308,6 @@
     "note": "{pattern} is a URL pattern or regular expression, such as ^https://chatgpt\\.com/(?!codex), shown as code.",
     "files": [
       "src/gallery/components/UrlPatternNote.tsx"
-    ]
-  },
-  {
-    "text": "Articles only",
-    "files": [
-      "src/www/components/Features.astro"
     ]
   },
   {
@@ -2214,7 +2202,6 @@
   {
     "text": "Readability",
     "files": [
-      "src/www/components/Features.astro",
       "src/www/components/demo/Demo.tsx",
       "src/www/pages/[...lang]/manual.astro"
     ]
@@ -3329,12 +3316,6 @@
     "text": "Turn on command line access",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
-    ]
-  },
-  {
-    "text": "Turn on Readability in the popup to read a site’s articles in a clean view, without the clutter around them.",
-    "files": [
-      "src/www/components/Features.astro"
     ]
   },
   {
