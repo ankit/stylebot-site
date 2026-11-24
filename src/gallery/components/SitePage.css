@@ -14,4 +14,8 @@
   .favicon {
     border-radius: var(--radius-sm);
   }
+
+  .g-title {
+    text-box: trim-both cap alphabetic;
+  }
 }
