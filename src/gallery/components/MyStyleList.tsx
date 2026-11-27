@@ -2,6 +2,11 @@ import { useState } from 'preact/hooks';
 
 import { useMyStyles } from '@/gallery/hooks/useMyStyles';
 import { usePublishedStyles } from '@/gallery/hooks/usePublishedStyles';
+import { type OwnStyle } from '@/gallery/lib/api';
+import {
+  hasUnpublishedChanges,
+  type PublishedStatus,
+} from '@/gallery/lib/bridge';
 import { authorHref } from '@/gallery/lib/paths';
 
 import { type Locale } from '@/i18n/locales';
@@ -21,8 +26,23 @@ type Props = {
 };
 
 /**
- * The account's styles as a table, those in the Gallery first, then those
- * hidden after reports, with how to publish more.
+ * Where a style sorts in the list: those with unpublished changes first, then
+ * those in the Gallery, then those hidden after reports.
+ */
+function sortRank(style: OwnStyle, published: Record<string, PublishedStatus>) {
+  if (hasUnpublishedChanges(style.version, published[style.id])) {
+    return 0;
+  }
+
+  if (style.status === 'live') {
+    return 1;
+  }
+
+  return 2;
+}
+
+/**
+ * The account's styles as a table, sorted by sortRank, with how to publish more.
  */
 export default function MyStyleList({ session, username, locale, t }: Props) {
   const { data, error, loading, reload } = useMyStyles(session);
@@ -41,12 +61,14 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
     );
   }
 
-  const live = styles?.filter((style) => style.status === 'live') ?? [];
-  const away = styles?.filter((style) => style.status !== 'live') ?? [];
+  const sortedStyles = [...(styles ?? [])].sort(
+    (a, b) => sortRank(a, published) - sortRank(b, published),
+  );
+  const hasLiveStyle = styles?.some((style) => style.status === 'live');
 
   return (
     <section class="my-style-section">
-      {live.length > 0 && (
+      {hasLiveStyle && (
         <a class="my-style-page-link" href={authorHref(locale, username)}>
           {
             // i18n: Links to the public page listing your styles.
@@ -75,7 +97,7 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
 
           {loading && <MyStyleRowSkeleton count={3} />}
 
-          {[...live, ...away].map((style) => (
+          {sortedStyles.map((style) => (
             <MyStyleRow
               key={style.id}
               style={style}

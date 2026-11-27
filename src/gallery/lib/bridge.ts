@@ -56,6 +56,15 @@ function sendBridgeRequest<T>(
 export type PublishedStatus = { version: number; changed: boolean };
 
 /**
+ * Whether the profile a style was published from has changed since the
+ * style's current version.
+ */
+export const hasUnpublishedChanges = (
+  version: number,
+  published?: PublishedStatus,
+) => published?.changed === true && published.version === version;
+
+/**
  * The profile each of these styles is installed as, and the published status
  * of each published from Stylebot, by style id.
  */

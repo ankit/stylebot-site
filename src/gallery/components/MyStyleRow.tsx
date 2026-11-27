@@ -1,5 +1,8 @@
 import { type OwnStyle, resizedScreenshotUrl } from '@/gallery/lib/api';
-import { type PublishedStatus } from '@/gallery/lib/bridge';
+import {
+  hasUnpublishedChanges,
+  type PublishedStatus,
+} from '@/gallery/lib/bridge';
 import { timeAgo } from '@/gallery/lib/format';
 import { styleHref } from '@/gallery/lib/paths';
 
@@ -35,8 +38,7 @@ export default function MyStyleRow({
   t,
 }: Props) {
   const live = style.status === 'live';
-  const changed =
-    published?.changed === true && published.version === style.version;
+  const changed = hasUnpublishedChanges(style.version, published);
 
   return (
     <li class="my-style-row">
