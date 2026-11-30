@@ -7,7 +7,7 @@ import './MineTabLabel.css';
 
 type Props = {
   text: string;
-  // Left out until it's known.
+  // Left out while it's unknown or 0.
   count?: number;
   attention?: boolean;
   locale: Locale;
@@ -29,7 +29,7 @@ export default function MineTabLabel({
     <span class="mine-tab-label">
       {text}
 
-      {count !== undefined && (
+      {count !== undefined && count > 0 && (
         <span class="mine-tab-count">{fullNumber(locale, count)}</span>
       )}
 
