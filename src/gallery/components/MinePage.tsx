@@ -1,14 +1,21 @@
+import { useLatestStyles } from '@/gallery/hooks/useLatestStyles';
 import { type MineTab, useMineTab } from '@/gallery/hooks/useMineTab';
 import { usePageMeta } from '@/gallery/hooks/usePageMeta';
 import { usePublishedTab } from '@/gallery/hooks/usePublishedTab';
 import { useSavedStyles } from '@/gallery/hooks/useSavedStyles';
 import { useSession } from '@/gallery/hooks/useSession';
-import { installedStyles, unpublishedStyles } from '@/gallery/lib/savedStyles';
+import {
+  installedState,
+  installedStyles,
+  sortInstalled,
+  unpublishedStyles,
+} from '@/gallery/lib/savedStyles';
 import { pageTitle } from '@/gallery/lib/titles';
 
 import { type Locale } from '@/i18n/locales';
 import { type Catalog, translator } from '@/i18n/t';
 
+import InstalledRow from './InstalledRow';
 import MineTabs from './MineTabs';
 import PublishedTab from './PublishedTab';
 import SavedStyleList from './SavedStyleList';
@@ -31,6 +38,13 @@ export default function MinePage({ locale, strings }: Props) {
   const saved = useSavedStyles();
   const unpublished = unpublishedStyles(saved.styles);
   const installed = installedStyles(saved.styles);
+  const latest = useLatestStyles(
+    installed.map((style) => style.gallery.styleId),
+  );
+  const mustUpdate = installed.some(
+    (style) =>
+      installedState(style, latest[style.gallery.styleId]) === 'edited-update',
+  );
   const title = t('Your styles');
 
   usePageMeta(pageTitle(t, title), { noindex: true });
@@ -55,7 +69,7 @@ export default function MinePage({ locale, strings }: Props) {
           tab={tab}
           onChange={setTab}
           counts={counts}
-          attention={{ published: mine.changed }}
+          attention={{ published: mine.changed, installed: mustUpdate }}
           locale={locale}
           t={t}
         />
@@ -90,7 +104,18 @@ export default function MinePage({ locale, strings }: Props) {
           <SavedStyleList
             count={installed.length}
             empty={t('Styles you install from the Gallery show up here.')}
-          />
+          >
+            {sortInstalled(installed, latest).map((style) => (
+              <InstalledRow
+                key={`${style.url} ${style.profileId}`}
+                style={style}
+                latest={latest[style.gallery.styleId]}
+                onUpdated={saved.reload}
+                locale={locale}
+                t={t}
+              />
+            ))}
+          </SavedStyleList>
         </SavedStylesGate>
       )}
     </div>

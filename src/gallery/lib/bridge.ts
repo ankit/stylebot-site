@@ -169,6 +169,22 @@ export async function publishProfile(url: string, profileId: string) {
 }
 
 /**
+ * Asks Stylebot to update the profiles a style was installed as to its latest
+ * version, dropping their edits when `discardEdits`. Resolves whether it did;
+ * it refuses edited profiles otherwise. Only works right after a click.
+ */
+export async function updateInstalled(styleId: number, discardEdits: boolean) {
+  const answer = await sendBridgeRequest<{ ok: boolean; version?: number }>(
+    'stylebot:update',
+    styleId,
+    PREVIEW_TIMEOUT_MS,
+    { discardEdits },
+  );
+
+  return answer?.ok === true;
+}
+
+/**
  * Calls `onInstalled` with the profile name when the style is installed from
  * its preview. Returns a function that stops listening.
  */

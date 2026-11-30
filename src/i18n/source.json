@@ -450,6 +450,7 @@
     "files": [
       "src/gallery/components/ChangeUsernameDialog.tsx",
       "src/gallery/components/DeleteStyleDialog.tsx",
+      "src/gallery/components/DiscardEditsDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
     ]
   },
@@ -507,6 +508,12 @@
     "text": "Changes save as you make them and load every time you visit the site.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
+    "text": "Changes to {name}",
+    "files": [
+      "src/gallery/components/InstalledChangesDialog.tsx"
     ]
   },
   {
@@ -595,6 +602,7 @@
     "text": "Close",
     "files": [
       "src/components/ZoomableImage.tsx",
+      "src/gallery/components/InstalledChangesDialog.tsx",
       "src/gallery/components/PublishCssDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
     ]
@@ -833,6 +841,13 @@
     ]
   },
   {
+    "text": "Couldn’t update. Try again.",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
     "text": "Cover",
     "note": "Under the thumbnail of the screenshot shown on the style's card.",
     "files": [
@@ -1051,7 +1066,9 @@
   },
   {
     "text": "Edited",
+    "note": "A badge on a style you installed and then changed in Stylebot.",
     "files": [
+      "src/gallery/components/InstalledStatus.tsx",
       "src/www/components/HistoryMock.astro"
     ]
   },
@@ -2288,6 +2305,13 @@
     ]
   },
   {
+    "text": "Removed from the Gallery",
+    "note": "A style you installed that its author deleted or the Gallery took down.",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
+    ]
+  },
+  {
     "text": "Rename",
     "files": [
       "src/components/PublishMock.tsx",
@@ -2456,6 +2480,13 @@
     "text": "See all",
     "files": [
       "src/gallery/components/MoreForSite.tsx"
+    ]
+  },
+  {
+    "text": "See changes",
+    "note": "Shows what a newer version of a style you installed changed.",
+    "files": [
+      "src/gallery/components/InstalledActions.tsx"
     ]
   },
   {
@@ -3400,6 +3431,32 @@
     ]
   },
   {
+    "text": "Up to date",
+    "note": "A style you installed is at the Gallery's latest version.",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
+    ]
+  },
+  {
+    "text": "Update",
+    "files": [
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
+    "text": "Update {name}?",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx"
+    ]
+  },
+  {
+    "text": "Update and lose my edits",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
     "text": "Update Stylebot to see the styles you’ve made and installed here.",
     "note": "Shown on Your styles when the installed Stylebot is a release that can't list its styles to the Gallery.",
     "files": [
@@ -3417,6 +3474,13 @@
     "text": "Updated {time}",
     "files": [
       "src/gallery/components/MyStyleRow.tsx"
+    ]
+  },
+  {
+    "text": "Updating…",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
     ]
   },
   {
@@ -3475,8 +3539,22 @@
   },
   {
     "text": "Version {version}",
+    "note": "The version of a style you installed from the Gallery.",
     "files": [
+      "src/gallery/components/InstalledStatus.tsx",
       "src/gallery/components/VersionItem.tsx"
+    ]
+  },
+  {
+    "text": "Version {version} available",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
+    ]
+  },
+  {
+    "text": "Version {version} replaces the style’s CSS, and the changes you made to it in Stylebot are lost. This can’t be undone.",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx"
     ]
   },
   {
@@ -3553,6 +3631,13 @@
     "note": "A field for notes on what a new version of a style changed.",
     "files": [
       "src/gallery/components/VersionNotesField.tsx"
+    ]
+  },
+  {
+    "text": "What changed from version {version}, which you installed, to version {latest}. Your own edits aren’t shown.",
+    "note": "Above the CSS a newer version of a style you installed changed. Your own edits aren't shown.",
+    "files": [
+      "src/gallery/components/InstalledChangesDialog.tsx"
     ]
   },
   {
