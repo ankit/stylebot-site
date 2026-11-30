@@ -1,0 +1,12 @@
+.mine-tabs {
+  margin-top: 8px;
+  border-bottom: 1px solid var(--border);
+
+  .tabs {
+    margin-bottom: 0;
+  }
+
+  button {
+    padding: 10px 0;
+  }
+}

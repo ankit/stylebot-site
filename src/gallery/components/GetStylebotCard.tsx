@@ -7,14 +7,15 @@ import { type Translate } from '@/i18n/t';
 
 import './GetStylebotCard.css';
 
-type Props = { locale: Locale; t: Translate };
+// What Stylebot is needed for, when it's not to install this style.
+type Props = { message?: string; locale: Locale; t: Translate };
 
 /**
  * Offers Stylebot, from this browser's store, to someone who doesn't have it
  * yet, since installing a style needs it. Where Stylebot doesn't run, says
  * where it does.
  */
-export default function GetStylebotCard({ locale, t }: Props) {
+export default function GetStylebotCard({ message, locale, t }: Props) {
   const browser = currentBrowser();
 
   if (!browser) {
@@ -40,7 +41,7 @@ export default function GetStylebotCard({ locale, t }: Props) {
 
   return (
     <div class="get-stylebot-card">
-      <p>{t('Get Stylebot to install this style.')}</p>
+      <p>{message ?? t('Get Stylebot to install this style.')}</p>
 
       <ButtonLink href={storeHref(browser, 'get-stylebot')}>
         {t('Add Stylebot to {store}', { store: store.name })}

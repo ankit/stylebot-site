@@ -5,14 +5,16 @@ import { useRequest } from './useRequest';
 
 /**
  * The signed-in account's styles, live and hidden, most recently updated
- * first.
+ * first. Undefined while signed out.
  */
-export function useMyStyles(session: string) {
-  return useRequest(
-    () =>
-      listMyStyles(session)
-        .then((r) => r.styles)
-        .catch(onAuthError),
-    [session],
-  );
+export function useMyStyles(session: string | undefined) {
+  return useRequest(async () => {
+    if (!session) {
+      return undefined;
+    }
+
+    return listMyStyles(session)
+      .then((r) => r.styles)
+      .catch(onAuthError);
+  }, [session]);
 }

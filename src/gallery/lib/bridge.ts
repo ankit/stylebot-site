@@ -118,6 +118,42 @@ export async function publishFromStylebot(styleId: number) {
 }
 
 /**
+ * A profile saved in Stylebot that could go on the gallery, with the gallery
+ * style it was installed from or published as, if any, and whether its CSS
+ * was edited since.
+ */
+export type SavedStyle = {
+  // The saved style's url, such as `github.com` or `https://x.com/home*`.
+  url: string;
+  profileId: string;
+  // Empty for a style's unnamed default profile.
+  profileName: string;
+  // When the saved style last changed, as an ISO string.
+  modifiedTime: string;
+  gallery: {
+    styleId: number;
+    version: number;
+    slug: string;
+    published: boolean;
+    edited: boolean;
+  } | null;
+};
+
+/**
+ * Every profile saved in Stylebot that could go on the gallery, or null when
+ * Stylebot doesn't answer, as releases before the Your styles tabs don't.
+ */
+export async function getSavedStyles() {
+  const answer = await sendBridgeRequest<{ styles: Array<SavedStyle> }>(
+    'stylebot:styles',
+    crypto.randomUUID(),
+    STATUS_TIMEOUT_MS,
+  );
+
+  return answer?.styles ?? null;
+}
+
+/**
  * Calls `onInstalled` with the profile name when the style is installed from
  * its preview. Returns a function that stops listening.
  */

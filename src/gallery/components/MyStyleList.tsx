@@ -1,7 +1,3 @@
-import { useState } from 'preact/hooks';
-
-import { useMyStyles } from '@/gallery/hooks/useMyStyles';
-import { usePublishedStyles } from '@/gallery/hooks/usePublishedStyles';
 import { type OwnStyle } from '@/gallery/lib/api';
 import {
   hasUnpublishedChanges,
@@ -21,6 +17,12 @@ import './MyStyleList.css';
 type Props = {
   session: string;
   username: string;
+  styles: Array<OwnStyle> | undefined;
+  error: unknown;
+  loading: boolean;
+  onRetry: () => void;
+  published: Record<string, PublishedStatus>;
+  onDeleted: (id: number) => void;
   locale: Locale;
   t: Translate;
 };
@@ -44,18 +46,23 @@ function sortRank(style: OwnStyle, published: Record<string, PublishedStatus>) {
 /**
  * The account's styles as a table, sorted by sortRank, with how to publish more.
  */
-export default function MyStyleList({ session, username, locale, t }: Props) {
-  const { data, error, loading, reload } = useMyStyles(session);
-
-  const [deleted, setDeleted] = useState<Array<number>>([]);
-  const styles = data?.filter((style) => !deleted.includes(style.id));
-  const published = usePublishedStyles((data ?? []).map((style) => style.id));
-
+export default function MyStyleList({
+  session,
+  username,
+  styles,
+  error,
+  loading,
+  onRetry,
+  published,
+  onDeleted,
+  locale,
+  t,
+}: Props) {
   if (error) {
     return (
       <LoadError
         message={t('Couldn’t load your styles.')}
-        onRetry={reload}
+        onRetry={onRetry}
         t={t}
       />
     );
@@ -103,7 +110,7 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
               style={style}
               published={published[style.id]}
               session={session}
-              onDeleted={() => setDeleted((prev) => [...prev, style.id])}
+              onDeleted={() => onDeleted(style.id)}
               locale={locale}
               t={t}
             />

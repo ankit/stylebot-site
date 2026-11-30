@@ -1,8 +1,10 @@
+import { type ComponentChildren } from 'preact';
+
 import './Tabs.css';
 
 type Props<T extends string> = {
   value: T;
-  tabs: Array<[T, string]>;
+  tabs: Array<[T, ComponentChildren]>;
   label: string;
   onChange: (value: T) => void;
 };

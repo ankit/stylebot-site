@@ -1263,6 +1263,12 @@
     ]
   },
   {
+    "text": "Get Stylebot to see the styles you’ve made and installed here.",
+    "files": [
+      "src/gallery/components/SavedStylesGate.tsx"
+    ]
+  },
+  {
     "text": "Getting started",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -1463,9 +1469,11 @@
   },
   {
     "text": "Installed",
+    "note": "The Your styles tab listing styles you've installed from the Gallery.",
     "files": [
       "src/gallery/components/InstalledBadge.tsx",
-      "src/gallery/components/InstalledNotice.tsx"
+      "src/gallery/components/InstalledNotice.tsx",
+      "src/gallery/components/MineTabs.tsx"
     ]
   },
   {
@@ -1735,6 +1743,13 @@
     ]
   },
   {
+    "text": "Needs attention",
+    "note": "Read out after a Your styles tab with a style that needs you to act on it.",
+    "files": [
+      "src/gallery/components/MineTabLabel.tsx"
+    ]
+  },
+  {
     "text": "Newer article-extraction algorithm, better at cleaning up pages",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
@@ -1825,6 +1840,13 @@
     "text": "None",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "Not published",
+    "note": "The Your styles tab listing styles saved in Stylebot that aren't in the Gallery. Not \"Drafts\".",
+    "files": [
+      "src/gallery/components/MineTabs.tsx"
     ]
   },
   {
@@ -2181,8 +2203,9 @@
   },
   {
     "text": "Published",
-    "note": "The status of one of your styles that's listed in the Gallery.",
+    "note": "The Your styles tab listing the styles you've published to the Gallery. The status of one of your styles that's listed in the Gallery.",
     "files": [
+      "src/gallery/components/MineTabs.tsx",
       "src/gallery/components/MyStyleStatusLine.tsx",
       "src/gallery/components/PublishedNotice.tsx"
     ]
@@ -2545,7 +2568,7 @@
     "text": "Sign in to see and manage the styles you’ve published.",
     "files": [
       "src/gallery/components/EditPage.tsx",
-      "src/gallery/components/MinePage.tsx"
+      "src/gallery/components/PublishedTab.tsx"
     ]
   },
   {
@@ -2876,6 +2899,18 @@
     "text": "Styles people made with Stylebot for the sites they use. Pick one and install it in a click.",
     "files": [
       "src/gallery/layouts/Gallery.astro"
+    ]
+  },
+  {
+    "text": "Styles you install from the Gallery show up here.",
+    "files": [
+      "src/gallery/components/MinePage.tsx"
+    ]
+  },
+  {
+    "text": "Styles you make with Stylebot that aren’t in the Gallery show up here.",
+    "files": [
+      "src/gallery/components/MinePage.tsx"
     ]
   },
   {
@@ -3350,6 +3385,13 @@
     ]
   },
   {
+    "text": "Update Stylebot to see the styles you’ve made and installed here.",
+    "note": "Shown on Your styles when the installed Stylebot is a release that can't list its styles to the Gallery.",
+    "files": [
+      "src/gallery/components/SavedStylesGate.tsx"
+    ]
+  },
+  {
     "text": "Updated",
     "files": [
       "functions/_lib/content.ts",
@@ -3646,6 +3688,7 @@
       "src/gallery/components/AccountNav.tsx",
       "src/gallery/components/EditFlow.tsx",
       "src/gallery/components/MinePage.tsx",
+      "src/gallery/components/MineTabs.tsx",
       "src/gallery/components/PublishUnavailable.tsx",
       "src/gallery/components/PublishedNotice.tsx",
       "src/gallery/components/UserMenu.tsx",

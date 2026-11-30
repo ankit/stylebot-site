@@ -1,46 +1,87 @@
+import { type MineTab, useMineTab } from '@/gallery/hooks/useMineTab';
 import { usePageMeta } from '@/gallery/hooks/usePageMeta';
+import { usePublishedTab } from '@/gallery/hooks/usePublishedTab';
+import { useSavedStyles } from '@/gallery/hooks/useSavedStyles';
 import { useSession } from '@/gallery/hooks/useSession';
+import { installedStyles, unpublishedStyles } from '@/gallery/lib/savedStyles';
 import { pageTitle } from '@/gallery/lib/titles';
 
 import { type Locale } from '@/i18n/locales';
 import { type Catalog, translator } from '@/i18n/t';
 
-import MyStyleList from './MyStyleList';
-import SignInButton from './SignInButton';
+import MineTabs from './MineTabs';
+import PublishedTab from './PublishedTab';
+import SavedStyleList from './SavedStyleList';
+import SavedStylesGate from './SavedStylesGate';
 
 import './MinePage.css';
 
 /**
- * The signed-in account's published styles, or a prompt to sign in.
+ * The styles published from the signed-in account, those saved in Stylebot
+ * but not published, and those installed from the Gallery, a tab each.
  */
 type Props = { locale: Locale; strings: Catalog };
 
 export default function MinePage({ locale, strings }: Props) {
   const t = translator(strings);
   const session = useSession();
+  const [tab, setTab] = useMineTab(session);
+  const mine = usePublishedTab(session?.session);
+  const saved = useSavedStyles();
+  const unpublished = unpublishedStyles(saved.styles);
+  const installed = installedStyles(saved.styles);
   const title = t('Your styles');
 
   usePageMeta(pageTitle(t, title), { noindex: true });
+
+  const counts: Partial<Record<MineTab, number>> = {};
+
+  if (mine.styles) {
+    counts.published = mine.styles.length;
+  }
+
+  if (saved.status === 'ready') {
+    counts.unpublished = unpublished.length;
+    counts.installed = installed.length;
+  }
 
   return (
     <div class="mine-page">
       <h1 class="g-title mine-title">{title}</h1>
 
-      {session === null && (
-        <div class="g-empty">
-          <p>{t('Sign in to see and manage the styles you’ve published.')}</p>
-
-          <SignInButton t={t} />
-        </div>
-      )}
-
-      {session && (
-        <MyStyleList
-          session={session.session}
-          username={session.account.username}
+      {tab && (
+        <MineTabs
+          tab={tab}
+          onChange={setTab}
+          counts={counts}
+          attention={{ published: mine.changed }}
           locale={locale}
           t={t}
         />
+      )}
+
+      {tab === 'published' && (
+        <PublishedTab session={session} mine={mine} locale={locale} t={t} />
+      )}
+
+      {tab === 'unpublished' && (
+        <SavedStylesGate status={saved.status} locale={locale} t={t}>
+          <SavedStyleList
+            count={unpublished.length}
+            empty={t(
+              'Styles you make with Stylebot that aren’t in the Gallery show up here.',
+            )}
+          />
+        </SavedStylesGate>
+      )}
+
+      {tab === 'installed' && (
+        <SavedStylesGate status={saved.status} locale={locale} t={t}>
+          <SavedStyleList
+            count={installed.length}
+            empty={t('Styles you install from the Gallery show up here.')}
+          />
+        </SavedStylesGate>
       )}
     </div>
   );
