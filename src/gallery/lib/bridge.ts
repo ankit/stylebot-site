@@ -154,6 +154,21 @@ export async function getSavedStyles() {
 }
 
 /**
+ * Asks Stylebot to open a saved profile in /publish. Resolves whether it did.
+ * Only works right after a click.
+ */
+export async function publishProfile(url: string, profileId: string) {
+  const answer = await sendBridgeRequest<{ ok: boolean }>(
+    'stylebot:publish',
+    crypto.randomUUID(),
+    PREVIEW_TIMEOUT_MS,
+    { url, profileId },
+  );
+
+  return answer?.ok === true;
+}
+
+/**
  * Calls `onInstalled` with the profile name when the style is installed from
  * its preview. Returns a function that stops listening.
  */

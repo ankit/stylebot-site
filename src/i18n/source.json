@@ -479,6 +479,13 @@
     ]
   },
   {
+    "text": "Changed {time}",
+    "note": "When a style saved in Stylebot last changed, as in \"Changed 3 days ago\".",
+    "files": [
+      "src/gallery/components/UnpublishedRow.tsx"
+    ]
+  },
+  {
     "text": "Changed your mind?",
     "files": [
       "src/www/pages/[...lang]/goodbye.astro"
@@ -765,6 +772,12 @@
     "text": "Couldn’t open the preview. Try again.",
     "files": [
       "src/gallery/components/PreviewCard.tsx"
+    ]
+  },
+  {
+    "text": "Couldn’t open this style from Stylebot. Try again.",
+    "files": [
+      "src/gallery/components/UnpublishedRow.tsx"
     ]
   },
   {
@@ -2151,8 +2164,10 @@
   },
   {
     "text": "Publish",
+    "note": "Opens a style saved in Stylebot on the Gallery's publish page.",
     "files": [
-      "src/gallery/components/PublishForm.tsx"
+      "src/gallery/components/PublishForm.tsx",
+      "src/gallery/components/UnpublishedRow.tsx"
     ]
   },
   {

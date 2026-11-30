@@ -13,6 +13,7 @@ import MineTabs from './MineTabs';
 import PublishedTab from './PublishedTab';
 import SavedStyleList from './SavedStyleList';
 import SavedStylesGate from './SavedStylesGate';
+import UnpublishedRow from './UnpublishedRow';
 
 import './MinePage.css';
 
@@ -71,7 +72,16 @@ export default function MinePage({ locale, strings }: Props) {
             empty={t(
               'Styles you make with Stylebot that aren’t in the Gallery show up here.',
             )}
-          />
+          >
+            {unpublished.map((style) => (
+              <UnpublishedRow
+                key={`${style.url} ${style.profileId}`}
+                style={style}
+                locale={locale}
+                t={t}
+              />
+            ))}
+          </SavedStyleList>
         </SavedStylesGate>
       )}
 
