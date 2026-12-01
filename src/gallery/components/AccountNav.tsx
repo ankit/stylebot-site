@@ -46,7 +46,10 @@ export default function AccountNav({ locale, strings }: Props) {
     { href: localizePath(locale, '/mine'), label: t('Your styles') },
     publish,
   ];
-  const current = links.find((link) => link.href === path) ?? links[0];
+  const current =
+    links.find(
+      (link) => path === link.href || path.startsWith(`${link.href}/`),
+    ) ?? links[0];
 
   return (
     <>
