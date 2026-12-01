@@ -33,7 +33,7 @@ type Props = { locale: Locale; strings: Catalog };
 export default function MinePage({ locale, strings }: Props) {
   const t = translator(strings);
   const session = useSession();
-  const [tab, setTab] = useMineTab(session);
+  const [tab, setTab] = useMineTab(session, locale);
   const mine = usePublishedTab(session?.session);
   const saved = useSavedStyles();
   const unpublished = unpublishedStyles(saved.styles);

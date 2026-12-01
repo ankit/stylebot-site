@@ -71,7 +71,7 @@ export default function GalleryApp({ locale, strings }: Props) {
           {...props}
         />
 
-        <Route path={`${base}mine`} component={MinePage} {...props} />
+        <Route path={`${base}mine/:tab?`} component={MinePage} {...props} />
 
         <Route path={`${base}publish`} component={PublishPage} {...props} />
 

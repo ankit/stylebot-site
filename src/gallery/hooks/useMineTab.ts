@@ -1,19 +1,26 @@
-import { type Session } from '@/gallery/lib/api';
+import { useLocation, useRoute } from 'preact-iso';
 
-import { useQueryParam } from './useQueryParam';
+import { type Session } from '@/gallery/lib/api';
+import { mineHref } from '@/gallery/lib/paths';
+
+import { type Locale } from '@/i18n/locales';
 
 export type MineTab = 'published' | 'unpublished' | 'installed';
 
 const TABS: Array<MineTab> = ['published', 'unpublished', 'installed'];
 
 /**
- * The Your styles tab in the page's address, ?tab=installed, and a setter
- * that updates it. Without one it's Published when signed in, else Not
+ * The Your styles tab in the page's path, /mine/installed, and a setter that
+ * goes to another. Plain /mine shows Published when signed in, else Not
  * published, and null until the session is known.
  */
-export function useMineTab(session: Session | null | undefined) {
-  const [param, setParam] = useQueryParam('tab');
-  let tab: MineTab | null = TABS.find((name) => name === param) ?? null;
+export function useMineTab(
+  session: Session | null | undefined,
+  locale: Locale,
+) {
+  const { route } = useLocation();
+  const { params } = useRoute();
+  let tab: MineTab | null = TABS.find((name) => name === params.tab) ?? null;
 
   if (!tab && session) {
     tab = 'published';
@@ -23,5 +30,5 @@ export function useMineTab(session: Session | null | undefined) {
     tab = 'unpublished';
   }
 
-  return [tab, (next: MineTab) => setParam(next)] as const;
+  return [tab, (next: MineTab) => route(mineHref(locale, next), true)] as const;
 }

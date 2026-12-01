@@ -11,12 +11,12 @@ const PREFIXES = [
 
 /**
  * The gallery is one app per locale, served at every route it handles:
- * /sites, /site/<hostname>, /style/<id>/<slug>, /author/<username>, /mine,
+ * /sites, /site/<hostname>, /style/<id>/<slug>, /author/<username>, /mine/<tab>,
  * /publish and /edit/<id>.
  */
 const rewrite = (path) => {
   const match = path.match(
-    /^(\/[a-z-]+)?\/(site\/[^/]+|style\/[^/]+(\/[^/]+)?|author\/[^/]+|edit\/[^/]+|mine|publish|sites)\/?$/,
+    /^(\/[a-z-]+)?\/(site\/[^/]+|style\/[^/]+(\/[^/]+)?|author\/[^/]+|edit\/[^/]+|mine(\/[^/]+)?|publish|sites)\/?$/,
   );
 
   if (!match || (match[1] && !PREFIXES.includes(match[1]))) {
@@ -69,6 +69,7 @@ const routes = {
         "/*\n  Content-Security-Policy: frame-ancestors 'none'\n  X-Content-Type-Options: nosniff",
         ...PREFIXES.flatMap((p) => [
           `${p}/mine`,
+          `${p}/mine/*`,
           `${p}/publish`,
           `${p}/edit/*`,
         ]).map((path) => `${path}\n  X-Robots-Tag: noindex`),
@@ -78,7 +79,7 @@ const routes = {
 
       writeFileSync(
         new URL('_redirects', dir),
-        `${PREFIXES.flatMap((p) => [`${p}/mine ${p}/ 200`, `${p}/publish ${p}/ 200`, `${p}/edit/* ${p}/ 200`]).join('\n')}\n`,
+        `${PREFIXES.flatMap((p) => [`${p}/mine ${p}/ 200`, `${p}/mine/* ${p}/ 200`, `${p}/publish ${p}/ 200`, `${p}/edit/* ${p}/ 200`]).join('\n')}\n`,
       );
     },
   },
