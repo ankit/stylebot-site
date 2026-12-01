@@ -5,6 +5,7 @@ import { usePublishedTab } from '@/gallery/hooks/usePublishedTab';
 import { useSavedStyles } from '@/gallery/hooks/useSavedStyles';
 import { useSession } from '@/gallery/hooks/useSession';
 import {
+  groupBySite,
   installedState,
   installedStyles,
   sortInstalled,
@@ -20,7 +21,7 @@ import MineTabs from './MineTabs';
 import PublishedTab from './PublishedTab';
 import SavedStyleList from './SavedStyleList';
 import SavedStylesGate from './SavedStylesGate';
-import UnpublishedRow from './UnpublishedRow';
+import UnpublishedSite from './UnpublishedSite';
 
 import './MinePage.css';
 
@@ -87,10 +88,11 @@ export default function MinePage({ locale, strings }: Props) {
               'Styles you make with Stylebot that aren’t in the Gallery show up here.',
             )}
           >
-            {unpublished.map((style) => (
-              <UnpublishedRow
-                key={`${style.url} ${style.profileId}`}
-                style={style}
+            {groupBySite(unpublished).map(({ site, styles }) => (
+              <UnpublishedSite
+                key={site}
+                site={site}
+                styles={styles}
                 locale={locale}
                 t={t}
               />

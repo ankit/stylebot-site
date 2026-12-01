@@ -937,7 +937,9 @@
   {
     "text": "Default",
     "context": "profile",
+    "note": "The name of a style's unnamed profile, as Stylebot calls it.",
     "files": [
+      "src/gallery/components/UnpublishedRow.tsx",
       "src/www/components/demo/Demo.tsx",
       "src/www/components/demo/scenes.ts"
     ]

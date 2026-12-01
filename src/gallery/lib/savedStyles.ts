@@ -88,6 +88,25 @@ export const sortInstalled = (
   );
 
 /**
+ * Saved styles by the site they're for, keeping their order: each site where
+ * its first style was, and its styles in their order.
+ */
+export function groupBySite(styles: Array<SavedStyle>) {
+  const groups = new Map<string, Array<SavedStyle>>();
+
+  styles.forEach((style) => {
+    const site = siteOf(style.url);
+
+    groups.set(site, [...(groups.get(site) ?? []), style]);
+  });
+
+  return [...groups].map(([site, siteStyles]) => ({
+    site,
+    styles: siteStyles,
+  }));
+}
+
+/**
  * The site a saved style's url is for, such as `x.com` for
  * `https://x.com/home*`.
  */
