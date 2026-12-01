@@ -12,8 +12,8 @@ import UserMenu from './UserMenu';
 type Props = { locale: Locale; strings: Catalog };
 
 /**
- * The links between browsing, your styles and publishing, with sign in or
- * the account's menu.
+ * The links between browsing and your styles, with sign in or the account's
+ * menu.
  */
 export default function AccountNav({ locale, strings }: Props) {
   const t = translator(strings);
@@ -28,11 +28,6 @@ export default function AccountNav({ locale, strings }: Props) {
     // i18n: A header link to the gallery's list of styles.
     { href: localizePath(locale, '/'), label: t('Browse') },
     { href: localizePath(locale, '/mine'), label: t('Your styles') },
-    {
-      href: localizePath(locale, '/publish'),
-      // i18n: A header link to how to publish a style to the gallery.
-      label: t('Publish a style'),
-    },
   ];
   const current =
     links.find(

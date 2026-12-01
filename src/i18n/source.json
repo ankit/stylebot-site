@@ -2190,13 +2190,6 @@
     ]
   },
   {
-    "text": "Publish a style",
-    "note": "A header link to how to publish a style to the gallery.",
-    "files": [
-      "src/gallery/components/AccountNav.tsx"
-    ]
-  },
-  {
     "text": "Publish a style to the Gallery from the popup or the editor",
     "files": [
       "src/www/pages/[...lang]/releases/4.1.astro"
@@ -3302,8 +3295,8 @@
     ]
   },
   {
-    "text": "To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.",
-    "note": "\"Publish to Gallery\" is the menu item's name in the extension.",
+    "text": "To publish a style, choose Publish next to it on <a href=\"{unpublished}\">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.",
+    "note": "\"Not published\" is the Your styles tab's name; \"Publish to Gallery\" is the menu item's name in the extension.",
     "files": [
       "src/gallery/components/MyStyleList.tsx"
     ]

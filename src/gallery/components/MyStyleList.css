@@ -55,6 +55,12 @@
     font-weight: 600;
     color: var(--fg);
   }
+
+  a {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 }
 
 @media (max-width: 639px) {

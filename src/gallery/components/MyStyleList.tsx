@@ -3,7 +3,7 @@ import {
   hasUnpublishedChanges,
   type PublishedStatus,
 } from '@/gallery/lib/bridge';
-import { authorHref } from '@/gallery/lib/paths';
+import { authorHref, mineHref } from '@/gallery/lib/paths';
 
 import { type Locale } from '@/i18n/locales';
 import { type Translate } from '@/i18n/t';
@@ -127,9 +127,10 @@ export default function MyStyleList({
           class="my-style-note"
           dangerouslySetInnerHTML={{
             __html:
-              // i18n: "Publish to Gallery" is the menu item's name in the extension.
+              // i18n: "Not published" is the Your styles tab's name; "Publish to Gallery" is the menu item's name in the extension.
               t(
-                'To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.',
+                'To publish a style, choose Publish next to it on <a href="{unpublished}">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.',
+                { unpublished: mineHref(locale, 'unpublished') },
               ),
           }}
         />
