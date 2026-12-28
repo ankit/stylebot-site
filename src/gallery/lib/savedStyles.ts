@@ -30,15 +30,26 @@ const RANKS: Record<InstalledState, number> = {
   removed: 3,
 };
 
+// A style from an old or hand-edited backup can lack its time.
+const modifiedAt = (style: SavedStyle) => Date.parse(style.modifiedTime) || 0;
+
 const byModified = (a: SavedStyle, b: SavedStyle) =>
-  Date.parse(b.modifiedTime) - Date.parse(a.modifiedTime);
+  modifiedAt(b) - modifiedAt(a);
 
 /**
  * The saved styles never published or installed from the gallery, most
- * recently changed first.
+ * recently changed first, with each site's together where its latest is.
  */
-export const unpublishedStyles = (styles: Array<SavedStyle>) =>
-  styles.filter((style) => style.gallery === null).sort(byModified);
+export function unpublishedStyles(styles: Array<SavedStyle>) {
+  const unpublished = styles
+    .filter((style) => style.gallery === null)
+    .sort(byModified);
+  const sites = new Set(unpublished.map((style) => siteOf(style.url)));
+
+  return [...sites].flatMap((site) =>
+    unpublished.filter((style) => siteOf(style.url) === site),
+  );
+}
 
 /**
  * The saved styles installed from the gallery, most recently changed first.
@@ -86,25 +97,6 @@ export const sortInstalled = (
       RANKS[installedState(a, latest[a.gallery.styleId])] -
       RANKS[installedState(b, latest[b.gallery.styleId])],
   );
-
-/**
- * Saved styles by the site they're for, keeping their order: each site where
- * its first style was, and its styles in their order.
- */
-export function groupBySite(styles: Array<SavedStyle>) {
-  const groups = new Map<string, Array<SavedStyle>>();
-
-  styles.forEach((style) => {
-    const site = siteOf(style.url);
-
-    groups.set(site, [...(groups.get(site) ?? []), style]);
-  });
-
-  return [...groups].map(([site, siteStyles]) => ({
-    site,
-    styles: siteStyles,
-  }));
-}
 
 /**
  * The site a saved style's url is for, such as `x.com` for

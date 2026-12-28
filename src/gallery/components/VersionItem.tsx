@@ -59,7 +59,7 @@ export default function VersionItem({
         )}
 
         <span class="version-item-date">
-          {timeAgo(locale, version.createdAt)}
+          {timeAgo(t, locale, version.createdAt)}
         </span>
       </div>
 

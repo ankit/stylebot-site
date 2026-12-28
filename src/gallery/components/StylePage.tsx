@@ -135,7 +135,7 @@ export default function StylePage({ locale, strings }: Props) {
             <dt>{t('Installs')}</dt>
             <dd>{fullNumber(locale, style.installs)}</dd>
             <dt>{t('Updated')}</dt>
-            <dd>{timeAgo(locale, style.updatedAt)}</dd>
+            <dd>{timeAgo(t, locale, style.updatedAt)}</dd>
             <dt>{t('Version')}</dt>
             <dd>{style.version}</dd>
           </dl>

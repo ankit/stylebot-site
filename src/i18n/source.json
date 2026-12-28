@@ -480,13 +480,6 @@
     ]
   },
   {
-    "text": "Changed {time}",
-    "note": "When a style saved in Stylebot last changed, as in \"Changed 3 days ago\".",
-    "files": [
-      "src/gallery/components/UnpublishedRow.tsx"
-    ]
-  },
-  {
     "text": "Changed your mind?",
     "files": [
       "src/www/pages/[...lang]/goodbye.astro"
@@ -1565,6 +1558,13 @@
     "text": "Jump to this point",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "just now",
+    "note": "Less than a minute ago. Shown on its own, and as the {time} in \"Updated {time}\".",
+    "files": [
+      "src/gallery/lib/format.ts"
     ]
   },
   {
