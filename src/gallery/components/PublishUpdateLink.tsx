@@ -1,4 +1,5 @@
 import { usePublishFromStylebot } from '@/gallery/hooks/usePublishFromStylebot';
+import { publishFromStylebot } from '@/gallery/lib/bridge';
 
 import { type Translate } from '@/i18n/t';
 
@@ -11,7 +12,9 @@ type Props = { styleId: number; t: Translate };
  * error when it can't.
  */
 export default function PublishUpdateLink({ styleId, t }: Props) {
-  const { publish, busy, failed } = usePublishFromStylebot(styleId);
+  const { publish, busy, failed } = usePublishFromStylebot(() =>
+    publishFromStylebot(styleId),
+  );
 
   return (
     <>

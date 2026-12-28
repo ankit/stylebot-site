@@ -12,8 +12,8 @@ import UserMenu from './UserMenu';
 type Props = { locale: Locale; strings: Catalog };
 
 /**
- * How to publish a style, with sign in, or the links between browsing and the
- * account's own styles and the account's menu.
+ * The links between browsing and your styles, with sign in or the account's
+ * menu.
  */
 export default function AccountNav({ locale, strings }: Props) {
   const t = translator(strings);
@@ -24,29 +24,25 @@ export default function AccountNav({ locale, strings }: Props) {
     return null;
   }
 
-  const publish = {
-    href: localizePath(locale, '/publish'),
-    // i18n: A header link to how to publish a style to the gallery.
-    label: t('Publish a style'),
-  };
+  const links = [
+    // i18n: A header link to the gallery's list of styles.
+    { href: localizePath(locale, '/'), label: t('Browse') },
+    { href: localizePath(locale, '/mine'), label: t('Your styles') },
+  ];
+  const current =
+    links.find(
+      (link) => path === link.href || path.startsWith(`${link.href}/`),
+    ) ?? links[0];
 
   if (!session) {
     return (
       <>
-        <AccountNavLinks links={[publish]} current={path} />
+        <AccountNavLinks links={links} current={current.href} />
 
         <SignInButton t={t} />
       </>
     );
   }
-
-  const links = [
-    // i18n: A header link to the gallery's list of styles.
-    { href: localizePath(locale, '/'), label: t('Browse') },
-    { href: localizePath(locale, '/mine'), label: t('Your styles') },
-    publish,
-  ];
-  const current = links.find((link) => link.href === path) ?? links[0];
 
   return (
     <>

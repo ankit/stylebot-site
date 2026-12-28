@@ -70,7 +70,7 @@ export default function MyStyleRow({
           <span aria-hidden="true">·</span>
 
           <span>
-            {t('Updated {time}', { time: timeAgo(locale, style.updatedAt) })}
+            {t('Updated {time}', { time: timeAgo(t, locale, style.updatedAt) })}
           </span>
         </div>
       </div>

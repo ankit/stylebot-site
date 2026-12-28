@@ -1,0 +1,21 @@
+.mine-tab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mine-tab-count {
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--bg-hover);
+  font: 500 var(--text-xs) / 1.2 var(--font-ui);
+  color: var(--fg-secondary);
+}
+
+.mine-tab-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}

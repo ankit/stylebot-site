@@ -12,6 +12,9 @@ export const authorHref = (locale: Locale, username: string) =>
 export const siteHref = (locale: Locale, site: string) =>
   localizePath(locale, `/site/${encodeURIComponent(site)}`);
 
+export const mineHref = (locale: Locale, tab: string) =>
+  localizePath(locale, `/mine/${tab}`);
+
 export const sitesHref = (locale: Locale) => localizePath(locale, '/sites');
 
 export const editHref = (locale: Locale, style: { id: number }) =>

@@ -450,6 +450,7 @@
     "files": [
       "src/gallery/components/ChangeUsernameDialog.tsx",
       "src/gallery/components/DeleteStyleDialog.tsx",
+      "src/gallery/components/DiscardEditsDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
     ]
   },
@@ -500,6 +501,12 @@
     "text": "Changes save as you make them and load every time you visit the site.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
+    "text": "Changes to {name}",
+    "files": [
+      "src/gallery/components/InstalledChangesDialog.tsx"
     ]
   },
   {
@@ -588,6 +595,7 @@
     "text": "Close",
     "files": [
       "src/components/ZoomableImage.tsx",
+      "src/gallery/components/InstalledChangesDialog.tsx",
       "src/gallery/components/PublishCssDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
     ]
@@ -758,13 +766,20 @@
   {
     "text": "Couldn’t load your styles.",
     "files": [
-      "src/gallery/components/MyStyleList.tsx"
+      "src/gallery/components/MyStyleList.tsx",
+      "src/gallery/components/SavedStylesGate.tsx"
     ]
   },
   {
     "text": "Couldn’t open the preview. Try again.",
     "files": [
       "src/gallery/components/PreviewCard.tsx"
+    ]
+  },
+  {
+    "text": "Couldn’t open this style from Stylebot. Try again.",
+    "files": [
+      "src/gallery/components/UnpublishedRow.tsx"
     ]
   },
   {
@@ -817,6 +832,13 @@
     "text": "Couldn’t sign in. Try again.",
     "files": [
       "src/gallery/components/ReportDialog.tsx"
+    ]
+  },
+  {
+    "text": "Couldn’t update. Try again.",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
     ]
   },
   {
@@ -909,7 +931,9 @@
   {
     "text": "Default",
     "context": "profile",
+    "note": "The name of a style's unnamed profile, as Stylebot calls it.",
     "files": [
+      "src/gallery/components/UnpublishedRow.tsx",
       "src/www/components/demo/Demo.tsx",
       "src/www/components/demo/scenes.ts"
     ]
@@ -1038,7 +1062,9 @@
   },
   {
     "text": "Edited",
+    "note": "A badge on a style you installed and then changed in Stylebot.",
     "files": [
+      "src/gallery/components/InstalledStatus.tsx",
       "src/www/components/HistoryMock.astro"
     ]
   },
@@ -1263,6 +1289,12 @@
     ]
   },
   {
+    "text": "Get Stylebot to see the styles you’ve made and installed here.",
+    "files": [
+      "src/gallery/components/SavedStylesGate.tsx"
+    ]
+  },
+  {
     "text": "Getting started",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -1463,9 +1495,11 @@
   },
   {
     "text": "Installed",
+    "note": "The Your styles tab listing styles you've installed from the Gallery.",
     "files": [
       "src/gallery/components/InstalledBadge.tsx",
-      "src/gallery/components/InstalledNotice.tsx"
+      "src/gallery/components/InstalledNotice.tsx",
+      "src/gallery/components/MineTabs.tsx"
     ]
   },
   {
@@ -1525,6 +1559,13 @@
     "text": "Jump to this point",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "just now",
+    "note": "Less than a minute ago. Shown on its own, and as the {time} in \"Updated {time}\".",
+    "files": [
+      "src/gallery/lib/format.ts"
     ]
   },
   {
@@ -1735,6 +1776,13 @@
     ]
   },
   {
+    "text": "Needs attention",
+    "note": "Read out after a Your styles tab with a style that needs you to act on it.",
+    "files": [
+      "src/gallery/components/MineTabLabel.tsx"
+    ]
+  },
+  {
     "text": "Newer article-extraction algorithm, better at cleaning up pages",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
@@ -1825,6 +1873,13 @@
     "text": "None",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "Not published",
+    "note": "The Your styles tab listing styles saved in Stylebot that aren't in the Gallery. Not \"Drafts\".",
+    "files": [
+      "src/gallery/components/MineTabs.tsx"
     ]
   },
   {
@@ -2129,15 +2184,10 @@
   },
   {
     "text": "Publish",
+    "note": "Opens a style saved in Stylebot on the Gallery's publish page.",
     "files": [
-      "src/gallery/components/PublishForm.tsx"
-    ]
-  },
-  {
-    "text": "Publish a style",
-    "note": "A header link to how to publish a style to the gallery.",
-    "files": [
-      "src/gallery/components/AccountNav.tsx"
+      "src/gallery/components/PublishForm.tsx",
+      "src/gallery/components/UnpublishedRow.tsx"
     ]
   },
   {
@@ -2181,8 +2231,9 @@
   },
   {
     "text": "Published",
-    "note": "The status of one of your styles that's listed in the Gallery.",
+    "note": "The Your styles tab listing the styles you've published to the Gallery. The status of one of your styles that's listed in the Gallery.",
     "files": [
+      "src/gallery/components/MineTabs.tsx",
       "src/gallery/components/MyStyleStatusLine.tsx",
       "src/gallery/components/PublishedNotice.tsx"
     ]
@@ -2247,6 +2298,13 @@
     "text": "Remove this area",
     "files": [
       "src/gallery/components/ScreenshotBlur.tsx"
+    ]
+  },
+  {
+    "text": "Removed from the Gallery",
+    "note": "A style you installed that its author deleted or the Gallery took down.",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
     ]
   },
   {
@@ -2421,6 +2479,13 @@
     ]
   },
   {
+    "text": "See changes",
+    "note": "Shows what a newer version of a style you installed changed.",
+    "files": [
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
     "text": "See each change",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
@@ -2545,7 +2610,7 @@
     "text": "Sign in to see and manage the styles you’ve published.",
     "files": [
       "src/gallery/components/EditPage.tsx",
-      "src/gallery/components/MinePage.tsx"
+      "src/gallery/components/PublishedTab.tsx"
     ]
   },
   {
@@ -2876,6 +2941,18 @@
     "text": "Styles people made with Stylebot for the sites they use. Pick one and install it in a click.",
     "files": [
       "src/gallery/layouts/Gallery.astro"
+    ]
+  },
+  {
+    "text": "Styles you install from the Gallery show up here.",
+    "files": [
+      "src/gallery/components/MineTabbed.tsx"
+    ]
+  },
+  {
+    "text": "Styles you make with Stylebot that aren’t in the Gallery show up here.",
+    "files": [
+      "src/gallery/components/MineTabbed.tsx"
     ]
   },
   {
@@ -3219,6 +3296,13 @@
     ]
   },
   {
+    "text": "To publish a style, choose Publish next to it on <a href=\"{unpublished}\">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.",
+    "note": "\"Not published\" is the Your styles tab's name; \"Publish to Gallery\" is the menu item's name in the extension.",
+    "files": [
+      "src/gallery/components/MyStyleList.tsx"
+    ]
+  },
+  {
     "text": "To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.",
     "note": "\"Publish to Gallery\" is the menu item's name in the extension.",
     "files": [
@@ -3350,6 +3434,32 @@
     ]
   },
   {
+    "text": "Up to date",
+    "note": "A style you installed is at the Gallery's latest version.",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
+    ]
+  },
+  {
+    "text": "Update",
+    "files": [
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
+    "text": "Update {name}?",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx"
+    ]
+  },
+  {
+    "text": "Update and lose my edits",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
+    ]
+  },
+  {
     "text": "Updated",
     "files": [
       "functions/_lib/content.ts",
@@ -3360,6 +3470,13 @@
     "text": "Updated {time}",
     "files": [
       "src/gallery/components/MyStyleRow.tsx"
+    ]
+  },
+  {
+    "text": "Updating…",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx",
+      "src/gallery/components/InstalledActions.tsx"
     ]
   },
   {
@@ -3418,8 +3535,22 @@
   },
   {
     "text": "Version {version}",
+    "note": "The version of a style you installed from the Gallery.",
     "files": [
+      "src/gallery/components/InstalledStatus.tsx",
       "src/gallery/components/VersionItem.tsx"
+    ]
+  },
+  {
+    "text": "Version {version} available",
+    "files": [
+      "src/gallery/components/InstalledStatus.tsx"
+    ]
+  },
+  {
+    "text": "Version {version} replaces the style’s CSS, and the changes you made to it in Stylebot are lost. This can’t be undone.",
+    "files": [
+      "src/gallery/components/DiscardEditsDialog.tsx"
     ]
   },
   {
@@ -3496,6 +3627,13 @@
     "note": "A field for notes on what a new version of a style changed.",
     "files": [
       "src/gallery/components/VersionNotesField.tsx"
+    ]
+  },
+  {
+    "text": "What changed from version {version}, which you installed, to version {latest}. Your own edits aren’t shown.",
+    "note": "Above the CSS a newer version of a style you installed changed. Your own edits aren't shown.",
+    "files": [
+      "src/gallery/components/InstalledChangesDialog.tsx"
     ]
   },
   {
@@ -3646,6 +3784,7 @@
       "src/gallery/components/AccountNav.tsx",
       "src/gallery/components/EditFlow.tsx",
       "src/gallery/components/MinePage.tsx",
+      "src/gallery/components/MineTabs.tsx",
       "src/gallery/components/PublishUnavailable.tsx",
       "src/gallery/components/PublishedNotice.tsx",
       "src/gallery/components/UserMenu.tsx",

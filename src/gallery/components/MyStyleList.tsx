@@ -1,13 +1,10 @@
-import { useState } from 'preact/hooks';
-
-import { useMyStyles } from '@/gallery/hooks/useMyStyles';
-import { usePublishedStyles } from '@/gallery/hooks/usePublishedStyles';
 import { type OwnStyle } from '@/gallery/lib/api';
 import {
   hasUnpublishedChanges,
+  isStylebotOutdated,
   type PublishedStatus,
 } from '@/gallery/lib/bridge';
-import { authorHref } from '@/gallery/lib/paths';
+import { authorHref, mineHref } from '@/gallery/lib/paths';
 
 import { type Locale } from '@/i18n/locales';
 import { type Translate } from '@/i18n/t';
@@ -21,6 +18,12 @@ import './MyStyleList.css';
 type Props = {
   session: string;
   username: string;
+  styles: Array<OwnStyle> | undefined;
+  error: unknown;
+  loading: boolean;
+  onRetry: () => void;
+  published: Record<string, PublishedStatus>;
+  onDeleted: (id: number) => void;
   locale: Locale;
   t: Translate;
 };
@@ -44,18 +47,23 @@ function sortRank(style: OwnStyle, published: Record<string, PublishedStatus>) {
 /**
  * The account's styles as a table, sorted by sortRank, with how to publish more.
  */
-export default function MyStyleList({ session, username, locale, t }: Props) {
-  const { data, error, loading, reload } = useMyStyles(session);
-
-  const [deleted, setDeleted] = useState<Array<number>>([]);
-  const styles = data?.filter((style) => !deleted.includes(style.id));
-  const published = usePublishedStyles((data ?? []).map((style) => style.id));
-
+export default function MyStyleList({
+  session,
+  username,
+  styles,
+  error,
+  loading,
+  onRetry,
+  published,
+  onDeleted,
+  locale,
+  t,
+}: Props) {
   if (error) {
     return (
       <LoadError
         message={t('Couldn’t load your styles.')}
-        onRetry={reload}
+        onRetry={onRetry}
         t={t}
       />
     );
@@ -64,6 +72,19 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
   const sortedStyles = [...(styles ?? [])].sort(
     (a, b) => sortRank(a, published) - sortRank(b, published),
   );
+  // i18n: "Not published" is the Your styles tab's name; "Publish to Gallery" is the menu item's name in the extension.
+  let note = t(
+    'To publish a style, choose Publish next to it on <a href="{unpublished}">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.',
+    { unpublished: mineHref(locale, 'unpublished') },
+  );
+
+  if (isStylebotOutdated()) {
+    // i18n: "Publish to Gallery" is the menu item's name in the extension.
+    note = t(
+      'To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.',
+    );
+  }
+
   const hasLiveStyle = styles?.some((style) => style.status === 'live');
 
   return (
@@ -103,7 +124,7 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
               style={style}
               published={published[style.id]}
               session={session}
-              onDeleted={() => setDeleted((prev) => [...prev, style.id])}
+              onDeleted={() => onDeleted(style.id)}
               locale={locale}
               t={t}
             />
@@ -119,11 +140,7 @@ export default function MyStyleList({ session, username, locale, t }: Props) {
         <p
           class="my-style-note"
           dangerouslySetInnerHTML={{
-            __html:
-              // i18n: "Publish to Gallery" is the menu item's name in the extension.
-              t(
-                'To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.',
-              ),
+            __html: note,
           }}
         />
       </div>
