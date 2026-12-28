@@ -8,14 +8,14 @@ import {
 
 /**
  * Whether Stylebot listed its saved styles: `missing` without Stylebot, and
- * `outdated` when it's a release that can't list them.
+ * `failed` when it didn't answer.
  */
-export type SavedStylesStatus = 'checking' | 'missing' | 'outdated' | 'ready';
+export type SavedStylesStatus = 'checking' | 'missing' | 'failed' | 'ready';
 
 /**
  * The profiles saved in Stylebot that could go on the gallery, asked for
  * again whenever the page comes back into view, as they may have changed in
- * another tab.
+ * another tab. Those already listed stay when it doesn't answer again.
  */
 export function useSavedStyles() {
   const [status, setStatus] = useState<SavedStylesStatus>('checking');
@@ -31,7 +31,13 @@ export function useSavedStyles() {
     const found = await getSavedStyles();
 
     if (found === null) {
-      setStatus('outdated');
+      setStatus((prev) => {
+        if (prev === 'ready') {
+          return prev;
+        }
+
+        return 'failed';
+      });
 
       return;
     }

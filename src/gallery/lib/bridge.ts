@@ -6,6 +6,9 @@
 const PREVIEW_TIMEOUT_MS = 8000;
 // Stylebot answers from what it has stored, so a slow answer isn't coming.
 const STATUS_TIMEOUT_MS = 2000;
+// From this version the bridge lists saved styles, publishes them and updates
+// installed ones.
+const SAVED_STYLES_VERSION = 2;
 
 /**
  * Whether Stylebot's bridge is on this page. It marks <html> before any of
@@ -13,6 +16,17 @@ const STATUS_TIMEOUT_MS = 2000;
  */
 export const hasStylebot = () =>
   document.documentElement.dataset.stylebotBridge !== undefined;
+
+/**
+ * Whether Stylebot is here, but a release whose bridge can't list its saved
+ * styles.
+ */
+export const isStylebotOutdated = () =>
+  hasStylebot() &&
+  !(
+    Number(document.documentElement.dataset.stylebotBridge) >=
+    SAVED_STYLES_VERSION
+  );
 
 /**
  * Posts a `stylebot:<verb>` request to the bridge, and resolves with its
@@ -141,7 +155,7 @@ export type SavedStyle = {
 
 /**
  * Every profile saved in Stylebot that could go on the gallery, or null when
- * Stylebot doesn't answer, as releases before the Your styles tabs don't.
+ * Stylebot doesn't answer.
  */
 export async function getSavedStyles() {
   const answer = await sendBridgeRequest<{ styles: Array<SavedStyle> }>(

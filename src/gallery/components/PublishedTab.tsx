@@ -15,7 +15,7 @@ type Props = {
 };
 
 /**
- * The Published tab: the signed-in account's styles, or a prompt to sign in.
+ * The signed-in account's published styles, or a prompt to sign in.
  */
 export default function PublishedTab({ session, mine, locale, t }: Props) {
   if (session === null) {

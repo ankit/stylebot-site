@@ -1,6 +1,7 @@
 import { type OwnStyle } from '@/gallery/lib/api';
 import {
   hasUnpublishedChanges,
+  isStylebotOutdated,
   type PublishedStatus,
 } from '@/gallery/lib/bridge';
 import { authorHref, mineHref } from '@/gallery/lib/paths';
@@ -71,6 +72,19 @@ export default function MyStyleList({
   const sortedStyles = [...(styles ?? [])].sort(
     (a, b) => sortRank(a, published) - sortRank(b, published),
   );
+  // i18n: "Not published" is the Your styles tab's name; "Publish to Gallery" is the menu item's name in the extension.
+  let note = t(
+    'To publish a style, choose Publish next to it on <a href="{unpublished}">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.',
+    { unpublished: mineHref(locale, 'unpublished') },
+  );
+
+  if (isStylebotOutdated()) {
+    // i18n: "Publish to Gallery" is the menu item's name in the extension.
+    note = t(
+      'To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.',
+    );
+  }
+
   const hasLiveStyle = styles?.some((style) => style.status === 'live');
 
   return (
@@ -126,12 +140,7 @@ export default function MyStyleList({
         <p
           class="my-style-note"
           dangerouslySetInnerHTML={{
-            __html:
-              // i18n: "Not published" is the Your styles tab's name; "Publish to Gallery" is the menu item's name in the extension.
-              t(
-                'To publish a style, choose Publish next to it on <a href="{unpublished}">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.',
-                { unpublished: mineHref(locale, 'unpublished') },
-              ),
+            __html: note,
           }}
         />
       </div>

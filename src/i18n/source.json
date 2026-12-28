@@ -766,7 +766,8 @@
   {
     "text": "Couldn’t load your styles.",
     "files": [
-      "src/gallery/components/MyStyleList.tsx"
+      "src/gallery/components/MyStyleList.tsx",
+      "src/gallery/components/SavedStylesGate.tsx"
     ]
   },
   {
@@ -2945,13 +2946,13 @@
   {
     "text": "Styles you install from the Gallery show up here.",
     "files": [
-      "src/gallery/components/MinePage.tsx"
+      "src/gallery/components/MineTabbed.tsx"
     ]
   },
   {
     "text": "Styles you make with Stylebot that aren’t in the Gallery show up here.",
     "files": [
-      "src/gallery/components/MinePage.tsx"
+      "src/gallery/components/MineTabbed.tsx"
     ]
   },
   {
@@ -3302,6 +3303,13 @@
     ]
   },
   {
+    "text": "To publish a style, open Stylebot on the site you styled and choose <strong>Publish to Gallery</strong>.",
+    "note": "\"Publish to Gallery\" is the menu item's name in the extension.",
+    "files": [
+      "src/gallery/components/MyStyleList.tsx"
+    ]
+  },
+  {
     "text": "Today, Sep 25",
     "files": [
       "src/www/components/HistoryMock.astro"
@@ -3449,13 +3457,6 @@
     "files": [
       "src/gallery/components/DiscardEditsDialog.tsx",
       "src/gallery/components/InstalledActions.tsx"
-    ]
-  },
-  {
-    "text": "Update Stylebot to see the styles you’ve made and installed here.",
-    "note": "Shown on Your styles when the installed Stylebot is a release that can't list its styles to the Gallery.",
-    "files": [
-      "src/gallery/components/SavedStylesGate.tsx"
     ]
   },
   {

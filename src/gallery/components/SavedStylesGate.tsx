@@ -6,11 +6,13 @@ import { type Locale } from '@/i18n/locales';
 import { type Translate } from '@/i18n/t';
 
 import GetStylebotCard from './GetStylebotCard';
+import LoadError from './LoadError';
 
 import './SavedStylesGate.css';
 
 type Props = {
   status: SavedStylesStatus;
+  onRetry: () => void;
   locale: Locale;
   t: Translate;
   children: ComponentChildren;
@@ -18,10 +20,11 @@ type Props = {
 
 /**
  * A tab listing the styles saved in Stylebot, once Stylebot has listed them,
- * or how to get Stylebot, or a release of it that can.
+ * or how to get Stylebot, or that it didn't answer, with a retry.
  */
 export default function SavedStylesGate({
   status,
+  onRetry,
   locale,
   t,
   children,
@@ -44,14 +47,13 @@ export default function SavedStylesGate({
     );
   }
 
-  if (status === 'outdated') {
+  if (status === 'failed') {
     return (
-      <div class="g-note">
-        {
-          // i18n: Shown on Your styles when the installed Stylebot is a release that can't list its styles to the Gallery.
-          t('Update Stylebot to see the styles you’ve made and installed here.')
-        }
-      </div>
+      <LoadError
+        message={t('Couldn’t load your styles.')}
+        onRetry={onRetry}
+        t={t}
+      />
     );
   }
 
