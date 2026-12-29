@@ -95,6 +95,24 @@ export async function getStyleStatus(styleIds: Array<number>) {
 }
 
 /**
+ * Tells Stylebot these styles are the signed-in account's own, so ones only
+ * installed there can be published from there again. Resolves once it has, or
+ * right away for a Stylebot that can't.
+ */
+export async function claimStyles(styleIds: Array<number>) {
+  if (!styleIds.length || !hasStylebot() || isStylebotOutdated()) {
+    return;
+  }
+
+  await sendBridgeRequest(
+    'stylebot:claim',
+    crypto.randomUUID(),
+    STATUS_TIMEOUT_MS,
+    { styleIds },
+  );
+}
+
+/**
  * The profile each of these styles is installed as in Stylebot, by style id.
  * Styles that aren't installed are left out.
  */

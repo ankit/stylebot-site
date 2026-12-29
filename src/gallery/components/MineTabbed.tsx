@@ -1,3 +1,5 @@
+import { useEffect } from 'preact/hooks';
+
 import { useLatestStyles } from '@/gallery/hooks/useLatestStyles';
 import { type MineTab, useMineTab } from '@/gallery/hooks/useMineTab';
 import { type usePublishedTab } from '@/gallery/hooks/usePublishedTab';
@@ -5,6 +7,7 @@ import { useSavedStyles } from '@/gallery/hooks/useSavedStyles';
 import { type Session } from '@/gallery/lib/api';
 import {
   installedState,
+  type InstalledStyle,
   installedStyles,
   sortInstalled,
   unpublishedStyles,
@@ -39,8 +42,16 @@ export default function MineTabbed({ session, mine, locale, t }: Props) {
   const latest = useLatestStyles(
     installed.map((style) => style.gallery.styleId),
   );
+  const { claimed } = mine;
+  const ownKnown = session === null || mine.styles !== undefined;
+
+  // The account's own styles are never offered to be overwritten.
+  const canDiscard = ({ gallery }: InstalledStyle) =>
+    ownKnown && !mine.styles?.some((style) => style.id === gallery.styleId);
+
   const mustUpdate = installed.some(
     (style) =>
+      canDiscard(style) &&
       installedState(style, latest[style.gallery.styleId]) === 'edited-update',
   );
   const counts: Partial<Record<MineTab, number>> = {};
@@ -53,6 +64,14 @@ export default function MineTabbed({ session, mine, locale, t }: Props) {
     counts.unpublished = unpublished.length;
     counts.installed = installed.length;
   }
+
+  useEffect(() => {
+    if (claimed) {
+      void saved.reload();
+    }
+    // Claiming moves styles out of Installed, so only that asks again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [claimed]);
 
   return (
     <>
@@ -111,6 +130,7 @@ export default function MineTabbed({ session, mine, locale, t }: Props) {
                 key={`${style.url} ${style.profileId}`}
                 style={style}
                 latest={latest[style.gallery.styleId]}
+                canDiscard={canDiscard(style)}
                 onUpdated={saved.reload}
                 locale={locale}
                 t={t}

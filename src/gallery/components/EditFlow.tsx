@@ -1,3 +1,4 @@
+import { useClaimStyles } from '@/gallery/hooks/useClaimStyles';
 import { useOwnStyle } from '@/gallery/hooks/useOwnStyle';
 
 import ButtonLink from '@/components/ButtonLink';
@@ -17,6 +18,8 @@ type Props = { id: number; locale: Locale; session: string; t: Translate };
 export default function EditFlow({ id, locale, session, t }: Props) {
   const own = useOwnStyle(session, id);
   const title = t('Edit style');
+
+  useClaimStyles(own.style ? [own.style.id] : undefined);
 
   if (own.failed) {
     return (

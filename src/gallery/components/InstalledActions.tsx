@@ -18,6 +18,8 @@ type Props = {
   styleId: number;
   version: number;
   latestVersion: number;
+  // False for the account's own style, whose edits are its next version.
+  canDiscard: boolean;
   updating: ReturnType<typeof useUpdateInstalled>;
   t: Translate;
 };
@@ -32,6 +34,7 @@ export default function InstalledActions({
   styleId,
   version,
   latestVersion,
+  canDiscard,
   updating,
   t,
 }: Props) {
@@ -65,13 +68,15 @@ export default function InstalledActions({
             }
           </Button>
 
-          <Button
-            variant="danger-outline"
-            size="sm"
-            onClick={() => setDialog('discard')}
-          >
-            {t('Update and lose my edits')}
-          </Button>
+          {canDiscard && (
+            <Button
+              variant="danger-outline"
+              size="sm"
+              onClick={() => setDialog('discard')}
+            >
+              {t('Update and lose my edits')}
+            </Button>
+          )}
         </div>
       )}
 
@@ -92,7 +97,7 @@ export default function InstalledActions({
         />
       )}
 
-      {dialog === 'discard' && (
+      {dialog === 'discard' && canDiscard && (
         <DiscardEditsDialog
           name={name}
           latestVersion={latestVersion}
