@@ -516,6 +516,7 @@
   "These extensions can see and change information on this site.": "這些擴充功能可以查看及變更這個網站上的資訊。",
   "This can’t be undone. Existing installs keep working but won’t get updates.": "此操作無法復原。已安裝的副本仍可使用，但不會再收到更新。",
   "This is a translation. If it differs from the <a href=\"{original}\">English version</a>, the English version applies.": "這是翻譯版本。如與<a href=\"{original}\">英文版本</a>有出入，以英文版本為準。",
+  "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.": "這是以版本 {version} 為基礎的副本，但藝廊中已是版本 {latest}。發布可能會還原此後的變更，請先檢查變更內容。",
   "This page doesn't exist, and it looks terrible.": "這個頁面不存在，而且長得很醜。",
   "This page doesn't exist.": "這個頁面不存在。",
   "This style is no longer published.": "此樣式已不再發布。",

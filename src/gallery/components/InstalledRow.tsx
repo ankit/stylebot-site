@@ -17,6 +17,7 @@ import SavedStyleRow from './SavedStyleRow';
 type Props = {
   style: InstalledStyle;
   latest: LatestStyle | undefined;
+  canDiscard: boolean;
   onUpdated: () => void;
   locale: Locale;
   t: Translate;
@@ -29,6 +30,7 @@ type Props = {
 export default function InstalledRow({
   style,
   latest,
+  canDiscard,
   onUpdated,
   locale,
   t,
@@ -79,6 +81,7 @@ export default function InstalledRow({
         styleId={styleId}
         version={version}
         latestVersion={latestVersion}
+        canDiscard={canDiscard}
         updating={updating}
         t={t}
       />

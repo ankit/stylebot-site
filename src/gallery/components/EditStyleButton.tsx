@@ -1,3 +1,4 @@
+import { useClaimStyles } from '@/gallery/hooks/useClaimStyles';
 import { useSession } from '@/gallery/hooks/useSession';
 import { type Style } from '@/gallery/lib/api';
 import { editHref } from '@/gallery/lib/paths';
@@ -12,12 +13,17 @@ import './EditStyleButton.css';
 type Props = { style: Style; locale: Locale; t: Translate };
 
 /**
- * Edit, shown only to the style's author.
+ * Edit, shown only to the style's author, for whom it also claims the style in
+ * Stylebot.
  */
 export default function EditStyleButton({ style, locale, t }: Props) {
   const session = useSession();
 
-  if (session?.account.id !== style.author.id) {
+  const own = session?.account.id === style.author.id;
+
+  useClaimStyles(own ? [style.id] : undefined);
+
+  if (!own) {
     return null;
   }
 
