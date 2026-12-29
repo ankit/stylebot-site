@@ -3259,13 +3259,6 @@
     ]
   },
   {
-    "text": "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.",
-    "note": "On the publish page, above the update's changes. \"This\" is your saved copy of the style.",
-    "files": [
-      "src/gallery/components/OutdatedCopyNotice.tsx"
-    ]
-  },
-  {
     "text": "This page doesn't exist, and it looks terrible.",
     "files": [
       "src/www/components/NotFound.tsx"

@@ -516,7 +516,6 @@
   "These extensions can see and change information on this site.": "Estas extensões podem ver e alterar informações neste site.",
   "This can’t be undone. Existing installs keep working but won’t get updates.": "Esta ação não pode ser anulada. As instalações existentes continuam a funcionar, mas não receberão atualizações.",
   "This is a translation. If it differs from the <a href=\"{original}\">English version</a>, the English version applies.": "Esta é uma tradução. Se diferir da <a href=\"{original}\">versão em inglês</a>, prevalece a versão em inglês.",
-  "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.": "Esta cópia baseia-se na versão {version}, mas a Galeria tem a versão {latest}. Publicá-la pode anular o que mudou desde então, por isso verifique primeiro as alterações.",
   "This page doesn't exist, and it looks terrible.": "Esta página não existe, e tem um aspeto horrível.",
   "This page doesn't exist.": "Esta página não existe.",
   "This style is no longer published.": "Este estilo já não está publicado.",

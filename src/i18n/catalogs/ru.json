@@ -516,7 +516,6 @@
   "These extensions can see and change information on this site.": "Эти расширения могут просматривать и изменять информацию на этом сайте.",
   "This can’t be undone. Existing installs keep working but won’t get updates.": "Это действие нельзя отменить. Установленные копии продолжат работать, но не будут получать обновления.",
   "This is a translation. If it differs from the <a href=\"{original}\">English version</a>, the English version applies.": "Это перевод. Если он расходится с <a href=\"{original}\">версией на английском</a>, действует английская версия.",
-  "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.": "Эта копия основана на версии {version}, а в Галерее уже версия {latest}. Публикация может отменить внесённые с тех пор изменения, поэтому сначала проверьте их.",
   "This page doesn't exist, and it looks terrible.": "Такой страницы не существует, и выглядит она ужасно.",
   "This page doesn't exist.": "Такой страницы не существует.",
   "This style is no longer published.": "Этот стиль больше не опубликован.",

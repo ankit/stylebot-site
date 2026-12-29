@@ -1,9 +1,0 @@
-.outdated-copy {
-  margin: 0;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-  font: 400 var(--text-sm) / 1.5 var(--font-ui);
-  color: var(--fg-secondary);
-}

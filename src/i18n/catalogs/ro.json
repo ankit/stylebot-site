@@ -516,7 +516,6 @@
   "These extensions can see and change information on this site.": "Aceste extensii pot vedea și modifica informațiile de pe acest site.",
   "This can’t be undone. Existing installs keep working but won’t get updates.": "Acțiunea nu poate fi anulată. Instalările existente funcționează în continuare, dar nu vor mai primi actualizări.",
   "This is a translation. If it differs from the <a href=\"{original}\">English version</a>, the English version applies.": "Aceasta este o traducere. Dacă diferă de <a href=\"{original}\">versiunea în engleză</a>, se aplică versiunea în engleză.",
-  "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.": "Această copie se bazează pe versiunea {version}, dar Galeria are versiunea {latest}. Publicarea ei poate anula ce s-a schimbat între timp, așa că verifică mai întâi modificările.",
   "This page doesn't exist, and it looks terrible.": "Această pagină nu există și arată groaznic.",
   "This page doesn't exist.": "Această pagină nu există.",
   "This style is no longer published.": "Acest stil nu mai este publicat.",

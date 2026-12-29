@@ -516,7 +516,6 @@
   "These extensions can see and change information on this site.": "Các tiện ích này có thể xem và thay đổi thông tin trên trang web này.",
   "This can’t be undone. Existing installs keep working but won’t get updates.": "Không thể hoàn tác. Các bản đã cài vẫn hoạt động nhưng sẽ không nhận được bản cập nhật.",
   "This is a translation. If it differs from the <a href=\"{original}\">English version</a>, the English version applies.": "Đây là bản dịch. Nếu có điểm khác với <a href=\"{original}\">bản tiếng Anh</a>, bản tiếng Anh sẽ được áp dụng.",
-  "This is based on version {version}, but the Gallery has version {latest}. Publishing it can undo what changed since, so check the changes first.": "Bản này dựa trên phiên bản {version}, nhưng Thư viện đã có phiên bản {latest}. Đăng bản này có thể làm mất những thay đổi từ đó đến nay, vì vậy hãy kiểm tra các thay đổi trước.",
   "This page doesn't exist, and it looks terrible.": "Trang này không tồn tại, mà trông còn xấu nữa.",
   "This page doesn't exist.": "Trang này không tồn tại.",
   "This style is no longer published.": "Kiểu này không còn được xuất bản.",
