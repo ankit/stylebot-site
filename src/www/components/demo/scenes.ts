@@ -31,8 +31,6 @@ export const INIT = {
   qChars: 0,
   lookStep: 0,
   lookDone: false,
-  pinned: true,
-  menuOpen: false,
   popOpen: false,
   popHover: false,
   editorOpen: false,
@@ -406,34 +404,3 @@ export const LOOKS: Record<'light' | 'dark', Look> = {
     },
   },
 };
-
-/**
- * The welcome page's first scene, pinning Stylebot to the toolbar.
- */
-export function pinScene(t: Translate): Scene {
-  return {
-    title: t('Pin it to the toolbar'),
-    body: t('Keep Stylebot one click away.'),
-    dur: 6000,
-    acts: [
-      [
-        0,
-        {
-          caption: t('Stylebot starts in the extensions menu.'),
-          cur: 'puzzle',
-        },
-      ],
-      [900, { click: 1, menuOpen: true }],
-      [1800, { cur: 'pin' }],
-      [2700, { click: 1, pinned: true }],
-      [
-        3400,
-        {
-          menuOpen: false,
-          cur: 'sbicon',
-          caption: t('Pinned. Stylebot is now in your toolbar.'),
-        },
-      ],
-    ],
-  };
-}

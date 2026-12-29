@@ -1,0 +1,32 @@
+.welcome-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+
+  .btn {
+    justify-content: center;
+    min-height: 44px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
+
+  p {
+    margin: 0;
+    font: 400 var(--text-sm) / 1.4 var(--font-ui);
+    color: var(--fg-muted);
+  }
+
+  .welcome-preview-installed {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    color: var(--fg);
+  }
+}

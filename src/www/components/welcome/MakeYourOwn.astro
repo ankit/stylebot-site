@@ -1,0 +1,37 @@
+---
+import Practice from '@/www/components/welcome/Practice';
+
+const { strings, t } = Astro.locals;
+---
+
+<section id="make-your-own" class="own">
+  <h2>{t('Restyle any site yourself')}</h2>
+
+  <Practice client:visible strings={strings('www/components/welcome/')} />
+</section>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+
+  .own {
+    margin-top: 32px;
+    scroll-margin-top: 32px;
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--border);
+  }
+
+  h2 {
+    margin: 0 0 28px;
+    font: 700 var(--text-2xl) / 1.1 var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+</style>

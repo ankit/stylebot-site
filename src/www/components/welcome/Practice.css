@@ -1,0 +1,122 @@
+.practice {
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 32px;
+
+  @media (max-width: 800px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.practice-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: #fff;
+  font:
+    400 var(--text-lg) / 1.4 'Times New Roman',
+    Times,
+    serif;
+  color: #000;
+  overflow: hidden;
+
+  @media (min-width: 801px) {
+    min-height: 340px;
+  }
+
+  p {
+    max-width: 28em;
+    margin: 0 0 32px;
+    text-wrap: pretty;
+  }
+}
+
+.practice-headline {
+  max-width: 11.5em;
+  margin: 0 0 16px;
+  font:
+    700 var(--text-2xl) / 1.15 'Times New Roman',
+    Times,
+    serif;
+  letter-spacing: normal;
+  color: #000;
+  text-wrap: balance;
+  word-break: auto-phrase;
+
+  &.is-twin {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.practice-page .practice-updated {
+  max-width: none;
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 2px groove #ccc;
+  font-size: var(--text-base);
+  font-style: italic;
+}
+
+.practice-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 0 24px 52px;
+    font: 400 var(--text-base) / 1.5 var(--font-ui);
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  li > span {
+    color: var(--fg-muted);
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  .is-done > .practice-icon {
+    border-color: transparent;
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .is-done > span {
+    color: var(--success);
+  }
+}
+
+.practice-icon {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--fg);
+}
+
+.practice-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: #ec4d86;
+}

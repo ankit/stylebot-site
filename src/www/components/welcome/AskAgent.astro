@@ -1,0 +1,35 @@
+---
+import ButtonLink from '@/components/ButtonLink';
+
+import { LINKS } from '@/lib/links';
+
+const { path, t } = Astro.locals;
+---
+
+<section class="agent">
+  <h2>{t('Or let your coding agent do it')}</h2>
+  <p>{t('Works with Claude Code, Codex, Cursor and more.')}</p>
+
+  <ButtonLink href={path(LINKS.cli)}>{t('Set up the CLI →')}</ButtonLink>
+</section>
+
+<style>
+  .agent {
+    padding: 40px 0 56px;
+    border-top: 1px solid var(--border);
+  }
+
+  h2 {
+    margin: 0 0 8px;
+    font: 700 var(--text-2xl) / 1.1 var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0 0 24px;
+    font: 400 var(--text-lg) / 1.5 var(--font-ui);
+    color: var(--fg-muted);
+    text-wrap: pretty;
+  }
+</style>

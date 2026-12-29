@@ -1,4 +1,4 @@
-import { Component, type ComponentChildren, createRef } from 'preact';
+import { Component, createRef } from 'preact';
 
 import ChevronDownIcon from '@/components/icons/ChevronDownIcon';
 import CloseIcon from '@/components/icons/CloseIcon';
@@ -10,7 +10,7 @@ import { currentTheme, isDarkTheme } from '@/theme';
 import { reducedMotion } from '@/lib/motion';
 
 import { fmt } from '@/i18n/format';
-import { type Catalog, type Translate, translator } from '@/i18n/t';
+import { type Catalog, translator } from '@/i18n/t';
 
 import {
   DEFAULT_PROFILE,
@@ -20,7 +20,6 @@ import {
   LOOKS,
   NEW_PROFILE,
   type Patch,
-  pinScene,
   QUOTE_CSS,
   QUOTE_TOTAL,
   type Scene,
@@ -45,17 +44,13 @@ type State = DemoState & {
   mac: boolean;
   scale: number;
   paneWidth: number;
-  fitWidth: number;
   stageHeight: number;
-  split: boolean;
 };
 
 type Token = { text: string; style: string };
 type Line = { style: string; toks: Array<Token> };
 
 const PANE_WIDTH = 980;
-const MIN_FIT_SCALE = 0.6;
-const SPLIT_QUERY = '(min-width: 1100px)';
 const PROFILE_TYPING_MS = 1000;
 const PLAYBACK_KEYS = new Set(['cur', 'click', 'qType', 'profType']);
 
@@ -86,24 +81,6 @@ function PickCard({ selector, dark }: { selector: string; dark: boolean }) {
   );
 }
 
-/**
- * The browser's extensions menu: made-up extensions around Stylebot, each with
- * its icon color.
- */
-function extensions(t: Translate): Array<[string, string]> {
-  return [
-    [
-      // i18n: Names of made-up extensions listed beside Stylebot in the browser's menu
-      t('Ad blocker'),
-      '#c9473f',
-    ],
-    [t('Password manager'), '#3f67c9'],
-    ['Stylebot', ''],
-    [t('Translate'), '#4f8a5b'],
-    [t('Web archive'), '#6b6f76'],
-  ];
-}
-
 const Gear = () => (
   <svg
     width="16"
@@ -120,26 +97,16 @@ const Gear = () => (
   </svg>
 );
 
-type Props = {
-  variant?: 'landing' | 'welcome';
-  intro?: ComponentChildren;
-  children?: ComponentChildren;
-  strings: Catalog;
-};
+type Props = { strings: Catalog };
 
 /**
  * The hero walkthrough: a scripted browser window that plays through opening
- * the editor, picking an element, styling it, and creating a profile. The
- * welcome variant starts by pinning Stylebot and stops at the end instead of
- * looping.
+ * the editor, picking an element, styling it, and creating a profile, on a
+ * loop.
  */
 export default class Demo extends Component<Props, State> {
   get t() {
     return translator(this.props.strings);
-  }
-
-  get welcome() {
-    return this.props.variant === 'welcome';
   }
 
   get newProfile() {
@@ -153,20 +120,11 @@ export default class Demo extends Component<Props, State> {
   }
 
   get scenes(): Array<Scene> {
-    const all = scenes(this.t, this.state.dark);
-
-    return this.welcome ? [pinScene(this.t), ...all] : all;
-  }
-
-  get init(): DemoState {
-    return { ...INIT, pinned: !this.welcome };
+    return scenes(this.t, this.state.dark);
   }
 
   paneRef = createRef<HTMLDivElement>();
-  stageRef = createRef<HTMLDivElement>();
-  stepsRef = createRef<HTMLDivElement>();
   mainRef = createRef<HTMLDivElement>();
-  belowRef = createRef<HTMLDivElement>();
   rootRef = createRef<HTMLDivElement>();
   resizeObserver?: ResizeObserver;
   timers: Array<ReturnType<typeof setTimeout>> = [];
@@ -174,7 +132,6 @@ export default class Demo extends Component<Props, State> {
 
   state: State = {
     ...INIT,
-    pinned: this.props.variant !== 'welcome',
     scene: 0,
     done: false,
     pct: 0,
@@ -190,57 +147,30 @@ export default class Demo extends Component<Props, State> {
     mac: false,
     scale: 1,
     paneWidth: PANE_WIDTH,
-    fitWidth: 0,
     stageHeight: 0,
-    split: false,
   };
 
   onTheme = () => this.setState({ dark: isDarkTheme(currentTheme()) });
 
   /**
    * Below the pane's natural width, the demo is laid out at a fixed width and
-   * scaled down as a whole, so the page and editor keep their proportions. The
-   * welcome variant also shrinks to keep it on the first screen with the steps
-   * and anything passed in below them, which narrows with it when stacked and
-   * spans both columns when the pane sits beside the steps on a wide screen.
+   * scaled down as a whole, so the page and editor keep their proportions.
    */
   fit = () => {
-    const stage = this.stageRef.current;
     const pane = this.paneRef.current;
-    const steps = this.stepsRef.current;
     const main = this.mainRef.current;
 
-    if (!stage || !pane || !steps || !main) {
+    if (!pane || !main) {
       return;
     }
 
-    const split = this.welcome && matchMedia(SPLIT_QUERY).matches;
     const full = main.clientWidth;
-    let scale = Math.min(1, full / PANE_WIDTH);
-    const paneWidth = full / scale;
-
-    if (this.welcome) {
-      const top = stage.getBoundingClientRect().top + window.scrollY;
-      const below = split
-        ? (this.belowRef.current?.offsetHeight ?? -22) + 22
-        : steps.getBoundingClientRect().bottom -
-          stage.getBoundingClientRect().bottom;
-      const room = window.innerHeight - top - below - 24;
-
-      scale = Math.min(
-        scale,
-        Math.max(MIN_FIT_SCALE, room / pane.offsetHeight),
-      );
-    }
-
-    const width = paneWidth * scale;
+    const scale = Math.min(1, full / PANE_WIDTH);
 
     this.setState({
       scale,
-      paneWidth,
-      fitWidth: width < full - 1 ? width : 0,
+      paneWidth: full / scale,
       stageHeight: pane.offsetHeight * scale,
-      split,
     });
   };
 
@@ -253,10 +183,6 @@ export default class Demo extends Component<Props, State> {
 
     if (this.rootRef.current) {
       this.resizeObserver.observe(this.rootRef.current);
-    }
-
-    if (this.welcome) {
-      window.addEventListener('resize', this.fit);
     }
 
     const pane = this.paneRef.current;
@@ -272,14 +198,13 @@ export default class Demo extends Component<Props, State> {
       return;
     }
 
-    this.startId = setTimeout(() => this.play(0, 0), this.welcome ? 600 : 2300);
+    this.startId = setTimeout(() => this.play(0, 0), 2300);
   }
 
   componentWillUnmount() {
     this.clear();
     window.removeEventListener('themechange', this.onTheme);
     this.resizeObserver?.disconnect();
-    window.removeEventListener('resize', this.fit);
   }
 
   clear() {
@@ -361,7 +286,7 @@ export default class Demo extends Component<Props, State> {
   }
 
   baseline(i: number): DemoState {
-    const s: Record<string, unknown> = { ...this.init };
+    const s: Record<string, unknown> = { ...INIT };
 
     this.scenes.slice(0, i).forEach((sc) =>
       sc.acts.forEach(([, p]) =>
@@ -375,7 +300,6 @@ export default class Demo extends Component<Props, State> {
     Object.assign(s, {
       popOpen: false,
       popHover: false,
-      menuOpen: false,
       focus: null,
       profMenu: false,
       profCreating: false,
@@ -420,10 +344,7 @@ export default class Demo extends Component<Props, State> {
         this.play(i + 1, 0);
       } else {
         this.setState({ done: true, pct: 1, anim: false });
-
-        if (!this.welcome) {
-          this.later(2500, () => this.jump(0));
-        }
+        this.later(2500, () => this.jump(0));
       }
     });
   }
@@ -730,8 +651,6 @@ export default class Demo extends Component<Props, State> {
       return {
         title: sc.title,
         body: this.keysText(sc.body, S.mac),
-        mark: doneStep ? '✓' : String(i + 1),
-        state: doneStep ? 'is-done' : active ? 'is-active' : '',
         titleStyle: `font:${active ? 600 : 500} 13.5px/1.35 var(--font-ui);padding-top:2px;color:${
           doneStep
             ? 'var(--fg-muted)'
@@ -747,12 +666,8 @@ export default class Demo extends Component<Props, State> {
 
     const stage = (
       <div
-        ref={this.stageRef}
         class="demo-stage"
-        style={
-          (S.scale < 1 ? `height:${S.stageHeight}px;` : '') +
-          (S.fitWidth ? `width:${S.fitWidth}px;align-self:center` : '')
-        }
+        style={S.scale < 1 ? `height:${S.stageHeight}px` : ''}
       >
         <div
           ref={this.paneRef}
@@ -772,22 +687,16 @@ export default class Demo extends Component<Props, State> {
             <div class="demo-url">harbourpost.example/travel/night-ferry</div>
             <div
               data-t="sbicon"
+              class="demo-sbicon"
               style={
-                `height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;transition:width .3s,opacity .3s,background .15s;` +
-                `width:${S.pinned ? 28 : 0}px;opacity:${S.pinned ? 1 : 0}${
-                  S.popOpen || S.editorOpen
-                    ? ';background:var(--border-strong)'
-                    : ''
-                }`
+                S.popOpen || S.editorOpen
+                  ? 'background:var(--border-strong)'
+                  : ''
               }
             >
               <SbIcon size={20} nudgeX={1} />
             </div>
-            <div
-              data-t="puzzle"
-              class="demo-puzzle"
-              style={S.menuOpen ? 'background:var(--border-strong)' : ''}
-            >
+            <div class="demo-puzzle">
               <svg
                 width="14"
                 height="14"
@@ -801,60 +710,6 @@ export default class Demo extends Component<Props, State> {
               </svg>
             </div>
             <span class="demo-avatar" />
-          </div>
-
-          <div
-            class="demo-menu"
-            style={
-              S.menuOpen
-                ? 'opacity:1;transform:scale(1)'
-                : 'opacity:0;transform:scale(.96);pointer-events:none'
-            }
-          >
-            <div class="demo-menu-head">
-              <span>{t('Extensions')}</span>
-            </div>
-            <div class="demo-menu-note">
-              <strong>{t('Full access')}</strong>
-              <span>
-                {t(
-                  'These extensions can see and change information on this site.',
-                )}
-              </span>
-            </div>
-            {extensions(t).map(([name, bg]) => {
-              const sb = !bg;
-              const on = sb && S.pinned;
-
-              return (
-                <div key={name} class="demo-menu-row">
-                  {sb ? (
-                    <SbIcon size={20} nudgeX={1} />
-                  ) : (
-                    <span class="demo-menu-icon" style={`background:${bg}`} />
-                  )}
-                  <span class="demo-menu-name">{name}</span>
-                  <span
-                    data-t={sb ? 'pin' : undefined}
-                    class="demo-menu-pin"
-                    style={`color:${on ? 'var(--accent)' : 'var(--fg-muted)'}`}
-                  >
-                    <svg
-                      width="14"
-                      height="14"
-                      viewBox="0 0 14 14"
-                      fill={on ? 'var(--accent)' : 'none'}
-                      stroke="currentColor"
-                      stroke-width="1.3"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M4.5 1.5h5l-.6 4 2.1 2.2H3l2.1-2.2z" />
-                      <path d="M7 7.7v4.8" fill="none" stroke-linecap="round" />
-                    </svg>
-                  </span>
-                </div>
-              );
-            })}
           </div>
 
           <div
@@ -1389,62 +1244,30 @@ export default class Demo extends Component<Props, State> {
       </div>
     );
 
-    const narrow = S.fitWidth && !S.split;
-    const fitted = narrow ? `width:${S.fitWidth}px;align-self:center` : '';
-
     return (
-      <div
-        ref={this.rootRef}
-        class={this.welcome ? 'demo demo-welcome' : 'demo'}
-      >
-        {this.props.intro && <div class="demo-intro">{this.props.intro}</div>}
+      <div ref={this.rootRef} class="demo">
         <div ref={this.mainRef} class="demo-main">
           {stage}
         </div>
-        <div ref={this.stepsRef} class="demo-steps-wrap" style={fitted}>
-          <div class="demo-steps-head">
-            {
-              // i18n: Heading above the list of the walkthrough's steps
-              t('How it works')
-            }
-          </div>
-          <ol
-            class="demo-steps"
-            style={
-              narrow
-                ? `grid-template-columns:repeat(${steps.length},minmax(0,1fr))`
-                : ''
-            }
-          >
-            {steps.map((s, i) => (
-              <li
-                key={s.title}
-                class={`demo-step ${s.state}`}
-                onClick={() => this.jump(i)}
+        <ol class="demo-steps">
+          {steps.map((s, i) => (
+            <li key={s.title} class="demo-step" onClick={() => this.jump(i)}>
+              <div
+                class="demo-step-bar"
+                title={t('Jump to this point')}
+                onClick={(ev: MouseEvent) => this.seekFromBar(i, ev)}
               >
-                <div
-                  class="demo-step-bar"
-                  title={t('Jump to this point')}
-                  onClick={(ev: MouseEvent) => this.seekFromBar(i, ev)}
-                >
-                  <div class="demo-step-track">
-                    <div style={s.barStyle} />
-                  </div>
+                <div class="demo-step-track">
+                  <div style={s.barStyle} />
                 </div>
-                <span class="demo-step-mark">{s.mark}</span>
-                <button class="demo-step-title" style={s.titleStyle}>
-                  {s.title}
-                </button>
-                <div class="demo-step-body">{s.body}</div>
-              </li>
-            ))}
-          </ol>
-        </div>
-        {this.props.children && (
-          <div ref={this.belowRef} class="demo-below" style={fitted}>
-            {this.props.children}
-          </div>
-        )}
+              </div>
+              <button class="demo-step-title" style={s.titleStyle}>
+                {s.title}
+              </button>
+              <div class="demo-step-body">{s.body}</div>
+            </li>
+          ))}
+        </ol>
       </div>
     );
   }

@@ -195,13 +195,6 @@
     ]
   },
   {
-    "text": "Ad blocker",
-    "note": "Names of made-up extensions listed beside Stylebot in the browser's menu",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Add image",
     "note": "Adds another screenshot beside the cover.",
     "files": [
@@ -304,10 +297,22 @@
     ]
   },
   {
+    "text": "Anything on a page can be picked like this.",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
+    ]
+  },
+  {
     "text": "Applies to pages matching {pattern}",
     "note": "{pattern} is a URL pattern or regular expression, such as ^https://chatgpt\\.com/(?!codex), shown as code.",
     "files": [
       "src/gallery/components/UrlPatternNote.tsx"
+    ]
+  },
+  {
+    "text": "Ask for a dark theme, bigger text or less clutter, and watch the page change.",
+    "files": [
+      "src/www/pages/[...lang]/cli.astro"
     ]
   },
   {
@@ -430,6 +435,7 @@
     "text": "Browse the Gallery →",
     "files": [
       "src/www/components/FeaturedStyles.astro",
+      "src/www/components/welcome/StylePicker.tsx",
       "src/www/pages/[...lang]/releases/4.1.astro"
     ]
   },
@@ -437,6 +443,13 @@
     "text": "Buy me a coffee",
     "files": [
       "src/components/Footer.astro"
+    ]
+  },
+  {
+    "text": "by {author}",
+    "note": "{author} is the username of the person who made a style",
+    "files": [
+      "src/www/components/welcome/WelcomeCard.tsx"
     ]
   },
   {
@@ -470,6 +483,12 @@
     "text": "Change it in <strong>Basic</strong>, or write CSS in <strong>Code</strong>.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
+    "text": "Change its color or size",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -544,6 +563,19 @@
     "text": "CLI",
     "files": [
       "src/components/Footer.astro"
+    ]
+  },
+  {
+    "text": "Click its icon in the toolbar, or press {keys}.",
+    "note": "{keys} is the keyboard shortcut, shown as keycaps: Alt Shift M or ⌥ ⇧ M",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
+    ]
+  },
+  {
+    "text": "Click the headline",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -773,7 +805,8 @@
   {
     "text": "Couldn’t open the preview. Try again.",
     "files": [
-      "src/gallery/components/PreviewCard.tsx"
+      "src/gallery/components/PreviewCard.tsx",
+      "src/www/components/welcome/WelcomePreview.tsx"
     ]
   },
   {
@@ -997,6 +1030,13 @@
     ]
   },
   {
+    "text": "Don’t see it? Click {icon} and pin it.",
+    "note": "{icon} is a picture of the browser's extensions button, a puzzle piece; \"it\" is Stylebot's icon",
+    "files": [
+      "src/www/components/welcome/PinHint.tsx"
+    ]
+  },
+  {
     "text": "Done",
     "note": "Closes the full-size screenshot, keeping the areas marked to blur.",
     "files": [
@@ -1163,7 +1203,7 @@
   {
     "text": "Extensions",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/components/welcome/PinHint.tsx"
     ]
   },
   {
@@ -1246,12 +1286,6 @@
     "text": "Free and open source since 2011. No account and no tracking. Your styles live in your browser, and the code is on GitHub.",
     "files": [
       "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
-    "text": "Full access",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -1389,19 +1423,6 @@
     ]
   },
   {
-    "text": "How it works",
-    "note": "Heading above the list of the walkthrough's steps",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "How Stylebot works, start to finish, in about a minute.",
-    "files": [
-      "src/www/pages/[...lang]/welcome.astro"
-    ]
-  },
-  {
     "text": "How to restyle websites with Stylebot.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -1499,7 +1520,8 @@
     "files": [
       "src/gallery/components/InstalledBadge.tsx",
       "src/gallery/components/InstalledNotice.tsx",
-      "src/gallery/components/MineTabs.tsx"
+      "src/gallery/components/MineTabs.tsx",
+      "src/www/components/welcome/WelcomePreview.tsx"
     ]
   },
   {
@@ -1575,12 +1597,6 @@
     ]
   },
   {
-    "text": "Keep Stylebot one click away.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Keep the current screenshot",
     "files": [
       "src/gallery/components/ScreenshotSlot.tsx"
@@ -1617,6 +1633,12 @@
     ]
   },
   {
+    "text": "Last updated March 3, 1998",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
+    ]
+  },
+  {
     "text": "Late Edition",
     "files": [
       "src/theme/ThemeMenu.tsx"
@@ -1626,12 +1648,6 @@
     "text": "Layout",
     "files": [
       "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Let a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser.",
-    "files": [
-      "src/www/pages/[...lang]/cli.astro"
     ]
   },
   {
@@ -1690,8 +1706,7 @@
     "text": "Manual",
     "files": [
       "src/components/Footer.astro",
-      "src/www/pages/[...lang]/manual.astro",
-      "src/www/pages/[...lang]/welcome.astro"
+      "src/www/pages/[...lang]/manual.astro"
     ]
   },
   {
@@ -1742,6 +1757,13 @@
     "text": "More properties",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "More sites",
+    "note": "The last of a row of buttons with websites' names; it opens the list of all sites",
+    "files": [
+      "src/www/components/welcome/StylePicker.tsx"
     ]
   },
   {
@@ -1927,15 +1949,15 @@
     ]
   },
   {
-    "text": "Open any site and press the shortcut. Nothing changes until you do.",
-    "files": [
-      "src/www/pages/[...lang]/welcome.astro"
-    ]
-  },
-  {
     "text": "Open one to preview it on its site and install it.",
     "files": [
       "src/www/components/FeaturedStyles.astro"
+    ]
+  },
+  {
+    "text": "Open Stylebot",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -1959,7 +1981,8 @@
   {
     "text": "Opened in a new tab. If you like it, install it from there.",
     "files": [
-      "src/gallery/components/PreviewCard.tsx"
+      "src/gallery/components/PreviewCard.tsx",
+      "src/www/components/welcome/WelcomePreview.tsx"
     ]
   },
   {
@@ -1997,10 +2020,22 @@
     ]
   },
   {
+    "text": "Or let your coding agent do it",
+    "files": [
+      "src/www/components/welcome/AskAgent.astro"
+    ]
+  },
+  {
     "text": "Or press {keys} to open it directly.",
     "note": "{keys} is the keyboard shortcut, shown as Alt+Shift+M or ⌥⇧M",
     "files": [
       "src/www/components/demo/scenes.ts"
+    ]
+  },
+  {
+    "text": "Or restyle it yourself",
+    "files": [
+      "src/www/pages/[...lang]/welcome.astro"
     ]
   },
   {
@@ -2057,15 +2092,15 @@
     ]
   },
   {
-    "text": "Password manager",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "People love Stylebot",
     "files": [
       "src/www/components/Quotes.astro"
+    ]
+  },
+  {
+    "text": "Pick a site you use and see it in a new style.",
+    "files": [
+      "src/www/pages/[...lang]/welcome.astro"
     ]
   },
   {
@@ -2079,18 +2114,6 @@
     "text": "Pick anything on the page",
     "files": [
       "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Pin it to the toolbar",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
-    "text": "Pinned. Stylebot is now in your toolbar.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -2139,7 +2162,8 @@
   {
     "text": "Preview on {site}",
     "files": [
-      "src/gallery/components/PreviewCard.tsx"
+      "src/gallery/components/PreviewCard.tsx",
+      "src/www/components/welcome/WelcomePreview.tsx"
     ]
   },
   {
@@ -2377,6 +2401,18 @@
     ]
   },
   {
+    "text": "Restyle any site yourself",
+    "files": [
+      "src/www/components/welcome/MakeYourOwn.astro"
+    ]
+  },
+  {
+    "text": "Restyle sites with your coding agent",
+    "files": [
+      "src/www/pages/[...lang]/cli.astro"
+    ]
+  },
+  {
     "text": "Safari needs macOS 15 or later.",
     "files": [
       "src/www/pages/[...lang]/index.astro"
@@ -2510,12 +2546,6 @@
     ]
   },
   {
-    "text": "Set it up",
-    "files": [
-      "src/www/pages/[...lang]/cli.astro"
-    ]
-  },
-  {
     "text": "Set the size…",
     "files": [
       "src/www/components/demo/scenes.ts"
@@ -2525,8 +2555,14 @@
     "text": "Set up the CLI →",
     "files": [
       "src/www/components/cli/CliSection.astro",
-      "src/www/pages/[...lang]/releases/4.0.astro",
-      "src/www/pages/[...lang]/welcome.astro"
+      "src/www/components/welcome/AskAgent.astro",
+      "src/www/pages/[...lang]/releases/4.0.astro"
+    ]
+  },
+  {
+    "text": "Setup",
+    "files": [
+      "src/www/pages/[...lang]/cli.astro"
     ]
   },
   {
@@ -2567,6 +2603,13 @@
     "text": "Shows when another rule overrides a value",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
+    ]
+  },
+  {
+    "text": "Shuffle",
+    "note": "A button that shows other styles at random, like shuffling cards",
+    "files": [
+      "src/www/components/welcome/StylePicker.tsx"
     ]
   },
   {
@@ -2623,6 +2666,12 @@
     "text": "Signing in to the gallery with Google gives it your Google account ID and name, which it uses to suggest your username. Styles you publish, with their screenshots, versions and your username, are public until you delete them, and reports you send are tied to your account. Cloudflare hosts the gallery, keeps server logs and counts visits without cookies or identifying you.",
     "files": [
       "src/www/pages/[...lang]/privacy.astro"
+    ]
+  },
+  {
+    "text": "Sites",
+    "files": [
+      "src/www/components/welcome/StylePicker.tsx"
     ]
   },
   {
@@ -2781,7 +2830,6 @@
   {
     "text": "Stylebot from your terminal",
     "files": [
-      "src/www/pages/[...lang]/cli.astro",
       "src/www/pages/[...lang]/releases/4.0.astro"
     ]
   },
@@ -2801,8 +2849,7 @@
   {
     "text": "Stylebot has a CLI, so any agent that can run commands can restyle a site.",
     "files": [
-      "src/www/components/cli/CliSection.astro",
-      "src/www/pages/[...lang]/welcome.astro"
+      "src/www/components/cli/CliSection.astro"
     ]
   },
   {
@@ -2840,12 +2887,6 @@
     "note": "Shown on phones in place of the store buttons.",
     "files": [
       "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
-    "text": "Stylebot starts in the extensions menu.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -3085,6 +3126,12 @@
     ]
   },
   {
+    "text": "That’s your first style. It works like this on any site.",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
+    ]
+  },
+  {
     "text": "The <a href=\"{gallery}\">Gallery</a> has styles other people made with Stylebot. Preview one on the site it’s for, read its CSS, and install it in a click.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -3136,6 +3183,12 @@
     "text": "The Gallery took out CSS that loads from other sites or embeds large images:",
     "files": [
       "src/gallery/components/PublishedNotice.tsx"
+    ]
+  },
+  {
+    "text": "The page updates as you go.",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -3241,12 +3294,6 @@
     ]
   },
   {
-    "text": "These extensions can see and change information on this site.",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "This can’t be undone. Existing installs keep working but won’t get updates.",
     "files": [
       "src/gallery/components/DeleteStyleDialog.tsx"
@@ -3268,6 +3315,12 @@
     "text": "This page doesn't exist.",
     "files": [
       "src/www/pages/404.astro"
+    ]
+  },
+  {
+    "text": "This space is here for you to practice on. Change anything you like.",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -3359,12 +3412,6 @@
     ]
   },
   {
-    "text": "Translate",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Travel",
     "files": [
       "src/www/components/cli/CliDemo.tsx",
@@ -3375,6 +3422,12 @@
     "text": "Travel · Long read",
     "files": [
       "src/www/components/demo/Demo.tsx"
+    ]
+  },
+  {
+    "text": "Try a new look on a site you use, or make your own.",
+    "files": [
+      "src/www/pages/[...lang]/welcome.astro"
     ]
   },
   {
@@ -3599,12 +3652,6 @@
     ]
   },
   {
-    "text": "Web archive",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Weight",
     "files": [
       "src/www/components/demo/Demo.tsx"
@@ -3614,6 +3661,13 @@
     "text": "Welcome",
     "files": [
       "src/www/pages/[...lang]/welcome.astro"
+    ]
+  },
+  {
+    "text": "Welcome to my homepage!",
+    "note": "The headline of a sample page that looks like a personal website from the 1990s",
+    "files": [
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -3724,10 +3778,15 @@
     ]
   },
   {
+    "text": "Works with Claude Code, Codex, Cursor and more.",
+    "files": [
+      "src/www/components/welcome/AskAgent.astro"
+    ]
+  },
+  {
     "text": "Works with your coding agent",
     "files": [
-      "src/www/components/cli/CliSection.astro",
-      "src/www/pages/[...lang]/welcome.astro"
+      "src/www/components/cli/CliSection.astro"
     ]
   },
   {
@@ -3795,12 +3854,6 @@
     "text": "Your styles, settings and history are saved in your browser, and uninstalling Stylebot removes them. Google Fonts and stylesheets you <code>@import</code> are downloaded from where they're hosted, which sees your IP address.",
     "files": [
       "src/www/pages/[...lang]/privacy.astro"
-    ]
-  },
-  {
-    "text": "Your turn.",
-    "files": [
-      "src/www/pages/[...lang]/welcome.astro"
     ]
   },
   {
