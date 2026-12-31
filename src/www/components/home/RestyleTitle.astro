@@ -1,0 +1,170 @@
+---
+import { type restyleFonts } from '@/www/lib/restyle';
+
+import { parts } from '@/i18n';
+
+type Props = { word: string; fonts: ReturnType<typeof restyleFonts> };
+
+const { word, fonts } = Astro.props;
+const { t } = Astro.locals;
+---
+
+{parts(
+  // i18n: {word} is the title word ("Restyle"), a button that switches its own font each time it's clicked. Keep {word} at the start where the language allows: wider fonts grow it to the left.
+  t('{word} any website.'),
+).map((part) => {
+  if (part !== '{word}') {
+    return part;
+  }
+
+  return (
+    <button
+      class="restyle"
+      type="button"
+      title={
+        // i18n: Tooltip on the title word ("Restyle").
+        t('Click to restyle')
+      }
+      data-fonts={JSON.stringify(fonts.loads)}
+    >
+      <span class="restyle-word">{word}</span>
+      <span class="restyle-slot" aria-hidden="true">
+        <span class="restyle-cycle" style={fonts.style}>
+          {word}
+        </span>
+      </span>
+    </button>
+  );
+})}
+
+<script>
+  import { reducedMotion } from '@/lib/motion';
+
+  const STEPS = 5;
+  const PLAY = [0, 350, 700, 1050, 1450];
+
+  const button = document.querySelector<HTMLButtonElement>('.restyle')!;
+  const word = button.querySelector<HTMLElement>('.restyle-cycle')!;
+
+  for (const font of JSON.parse(button.dataset.fonts!) as Array<string>) {
+    document.fonts.load(font, word.textContent!.trim());
+  }
+
+  let step = 0;
+  let timers: Array<number> = [];
+
+  function show(next: number) {
+    step = next;
+    word.dataset.step = String(step);
+  }
+
+  function stopPlaying() {
+    timers.forEach(clearTimeout);
+    timers = [];
+    delete word.dataset.playing;
+  }
+
+  button.addEventListener('click', () => {
+    stopPlaying();
+    show((step + 1) % STEPS);
+  });
+
+  if (!reducedMotion()) {
+    timers = PLAY.map((at, i) =>
+      window.setTimeout(() => {
+        const last = i === PLAY.length - 1;
+
+        word.toggleAttribute('data-playing', !last);
+        show(last ? 0 : i + 1);
+      }, 400 + at),
+    );
+  }
+</script>
+
+<style>
+  .restyle {
+    display: inline-grid;
+    align-items: baseline;
+    margin-block: -0.5em;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    letter-spacing: inherit;
+    color: transparent;
+    cursor: pointer;
+  }
+
+  .restyle:focus-visible {
+    outline: none;
+  }
+
+  .restyle-word,
+  .restyle-slot {
+    grid-area: 1 / 1;
+  }
+
+  .restyle-slot {
+    display: flex;
+    justify-content: flex-end;
+    justify-self: end;
+    width: 0;
+    margin-right: -4px;
+  }
+
+  .restyle-cycle {
+    padding: 0 4px;
+    border-radius: 4px;
+    color: var(--fg);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    outline: 1.5px dashed transparent;
+    outline-offset: 4px;
+  }
+
+  .restyle:hover .restyle-cycle,
+  .restyle:focus-visible .restyle-cycle,
+  .restyle-cycle[data-playing] {
+    outline-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+
+  .restyle-cycle[data-step='1'] {
+    font-family: var(--family-1);
+    font-size: var(--size-1);
+    font-style: var(--style-1);
+    font-weight: var(--weight-1);
+    letter-spacing: var(--spacing-1);
+    color: var(--accent);
+  }
+
+  .restyle-cycle[data-step='2'] {
+    font-family: var(--family-2);
+    font-size: var(--size-2);
+    font-style: var(--style-2);
+    font-weight: var(--weight-2);
+    letter-spacing: var(--spacing-2);
+    color: #191b1f;
+    background: #fde68a;
+  }
+
+  .restyle-cycle[data-step='3'] {
+    font-family: var(--family-3);
+    font-size: var(--size-3);
+    font-style: var(--style-3);
+    font-weight: var(--weight-3);
+    letter-spacing: var(--spacing-3);
+    color: var(--accent);
+    background: var(--accent-border);
+  }
+
+  .restyle-cycle[data-step='4'] {
+    font-family: var(--family-4);
+    font-size: var(--size-4);
+    font-style: var(--style-4);
+    font-weight: var(--weight-4);
+    letter-spacing: var(--spacing-4);
+    color: #191b1f;
+    background: #e7e4dc;
+  }
+</style>

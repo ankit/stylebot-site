@@ -1,16 +1,12 @@
-import {
-  resizedScreenshotUrl,
-  screenshotSrcset,
-  type Style,
-} from '@/gallery/lib/api';
+import { type Style } from '@/gallery/lib/api';
 import { authorHref, styleHref } from '@/gallery/lib/paths';
 
 import { type Locale } from '@/i18n/locales';
 import { type Translate } from '@/i18n/t';
 
-import Favicon from './Favicon';
 import InstallCount from './InstallCount';
 import InstalledBadge from './InstalledBadge';
+import StyleShot from './StyleShot';
 
 import './StyleCard.css';
 
@@ -42,24 +38,15 @@ export default function StyleCard({
   t,
 }: Props) {
   const href = styleHref(locale, style);
-  const [cover] = style.screenshots;
 
   return (
     <div class="style-card">
       <a class="style-card-frame" href={href} tabIndex={-1} aria-hidden="true">
-        {showSite && (
-          <span class="style-card-bar">
-            <Favicon site={style.site} />
-            <span>{style.site}</span>
-          </span>
-        )}
-        <img
-          class="style-card-shot"
-          src={resizedScreenshotUrl(cover, 960)}
-          srcSet={screenshotSrcset(cover)}
+        <StyleShot
+          site={style.site}
+          cover={style.screenshots[0]}
+          showSite={showSite}
           sizes={sizes}
-          alt=""
-          loading="lazy"
         />
       </a>
       <div class="style-card-title">

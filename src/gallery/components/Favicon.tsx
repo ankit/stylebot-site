@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 
 import { API_ORIGIN } from '@/gallery/lib/api';
 
@@ -28,6 +28,7 @@ const stateOf = (site: string | undefined) =>
 export default function Favicon({ site, size = 14 }: Props) {
   const [state, setState] = useState(() => stateOf(site));
   const [width, setWidth] = useState(() => site && widths.get(site));
+  const ref = useRef<HTMLImageElement>(null);
   const box = { width: size, height: size };
 
   useEffect(() => {
@@ -51,6 +52,14 @@ export default function Favicon({ site, size = 14 }: Props) {
     setWidth(image.naturalWidth);
     settle('loaded');
   };
+
+  // An icon drawn by the server can load before this listens for it.
+  useEffect(() => {
+    if (ref.current?.complete && ref.current.naturalWidth > 0) {
+      onLoad(ref.current);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [site]);
 
   let small = '';
 
@@ -79,6 +88,7 @@ export default function Favicon({ site, size = 14 }: Props) {
 
   return (
     <img
+      ref={ref}
       class={`favicon is-${state}${small}`}
       src={`${API_ORIGIN}/v1/favicons/${encodeURIComponent(site)}`}
       width={size}

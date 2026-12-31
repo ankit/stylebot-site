@@ -70,3 +70,10 @@
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
 }
+
+.btn-lg {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: var(--text-md);
+}

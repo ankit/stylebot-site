@@ -1,5 +1,7 @@
 import { useRef } from 'preact/hooks';
 
+import BrowserFrame from '@/www/components/BrowserFrame';
+import SiteAddress from '@/www/components/SiteAddress';
 import { useRestyled } from '@/www/hooks/useRestyled';
 
 import CheckIcon from '@/components/icons/CheckIcon';
@@ -8,7 +10,6 @@ import SbIcon from '@/components/icons/SbIcon';
 
 import { type Catalog, translator } from '@/i18n/t';
 
-import PinHint from './PinHint';
 import ShortcutKeys from './ShortcutKeys';
 
 import './Practice.css';
@@ -44,7 +45,6 @@ export default function Practice({ strings }: Props) {
             <ShortcutKeys />
             {afterKeys}
           </span>
-          <PinHint t={t} />
         </li>
         <li>
           <div class="practice-icon" aria-hidden="true">
@@ -67,22 +67,28 @@ export default function Practice({ strings }: Props) {
         </li>
       </ol>
 
-      <div class="practice-page">
-        <h3 ref={headlineRef} id="headline" class="practice-headline">
-          {headline}
-        </h3>
-        <div ref={twinRef} class="practice-headline is-twin" aria-hidden="true">
-          {headline}
+      <BrowserFrame address={<SiteAddress site="stylebot.dev" />}>
+        <div class="practice-page">
+          <h3 ref={headlineRef} id="headline" class="practice-headline">
+            {headline}
+          </h3>
+          <div
+            ref={twinRef}
+            class="practice-headline is-twin"
+            aria-hidden="true"
+          >
+            {headline}
+          </div>
+
+          <p>
+            {t(
+              'This space is here for you to practice on. Change anything you like.',
+            )}
+          </p>
+
+          <p class="practice-updated">{t('Last updated March 3, 1998')}</p>
         </div>
-
-        <p>
-          {t(
-            'This space is here for you to practice on. Change anything you like.',
-          )}
-        </p>
-
-        <p class="practice-updated">{t('Last updated March 3, 1998')}</p>
-      </div>
+      </BrowserFrame>
     </div>
   );
 }

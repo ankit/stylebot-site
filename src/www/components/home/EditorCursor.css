@@ -1,0 +1,135 @@
+.editor-cursor {
+  --x: var(--wide-x);
+  --y: var(--wide-y);
+  --to-x: var(--wide-to-x);
+  --to-y: var(--wide-to-y);
+
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  width: clamp(16px, 2.6%, 26px);
+  opacity: 0;
+  transform-origin: 10% 10%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(10, 14, 22, 0.35));
+  animation: editor-cursor-aim 2.4s linear;
+
+  &.is-picking {
+    animation: editor-cursor-pick 3.2s linear;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  @media (max-width: 559px) {
+    --x: var(--narrow-x);
+    --y: var(--narrow-y);
+    --to-x: var(--narrow-to-x);
+    --to-y: var(--narrow-to-y);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes editor-cursor-aim {
+  0% {
+    left: var(--x);
+    top: var(--y);
+    opacity: 0;
+  }
+
+  8%,
+  20% {
+    left: var(--x);
+    top: var(--y);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  }
+
+  56% {
+    left: var(--to-x);
+    top: var(--to-y);
+    transform: none;
+  }
+
+  62% {
+    transform: scale(0.78);
+  }
+
+  69% {
+    transform: none;
+  }
+
+  88% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 1;
+  }
+
+  100% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 0;
+  }
+}
+
+@keyframes editor-cursor-pick {
+  0% {
+    left: var(--x);
+    top: var(--y);
+    opacity: 0;
+  }
+
+  7% {
+    opacity: 1;
+  }
+
+  24% {
+    transform: none;
+  }
+
+  29% {
+    transform: scale(0.78);
+  }
+
+  34% {
+    transform: none;
+  }
+
+  42% {
+    left: var(--x);
+    top: var(--y);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+  }
+
+  66% {
+    left: var(--to-x);
+    top: var(--to-y);
+    transform: none;
+  }
+
+  71% {
+    transform: scale(0.78);
+  }
+
+  76% {
+    transform: none;
+  }
+
+  91% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 1;
+  }
+
+  100% {
+    left: var(--to-x);
+    top: var(--to-y);
+    opacity: 0;
+  }
+}

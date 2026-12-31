@@ -1,0 +1,20 @@
+.example-style {
+  position: relative;
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 12px 0;
+    font-weight: 500;
+    color: var(--fg-muted);
+  }
+
+  a:hover {
+    color: var(--fg);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

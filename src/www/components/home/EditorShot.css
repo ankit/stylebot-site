@@ -1,0 +1,14 @@
+.editor-shot {
+  position: absolute;
+  inset: 0;
+
+  &.is-hidden {
+    visibility: hidden;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}

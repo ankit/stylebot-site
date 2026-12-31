@@ -1,69 +1,5 @@
 .style-picker {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-}
-
-.style-picker-sites {
-  display: contents;
-}
-
-.style-picker-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.style-picker-site,
-.style-picker-shuffle {
-  min-height: 44px;
-  border-radius: var(--radius-full);
-  font: 500 var(--text-base) / 1 var(--font-ui);
-  cursor: pointer;
-}
-
-.style-picker-site {
-  display: inline-flex;
-  align-items: center;
-  padding: 0 15px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--fg);
-
-  &:hover {
-    background: var(--bg-hover);
-  }
-
-  &.is-more {
-    border-style: dashed;
-    color: var(--fg-muted);
-  }
-
-  &[aria-pressed='true'] {
-    border-color: var(--accent);
-    background: var(--accent-bg);
-    color: var(--accent);
-  }
-}
-
-.style-picker-shuffle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 14px;
-  border: none;
-  background: transparent;
-  font-weight: 600;
-  color: var(--accent);
-
-  &:hover {
-    background: var(--accent-bg);
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
+  margin-top: 32px;
 }
 
 .style-picker-cards {
@@ -76,17 +12,63 @@
   justify-content: center;
   gap: var(--gap);
 
+  .style-picker-sites + & {
+    margin-top: 32px;
+  }
+
   @media (max-width: 899px) {
     --columns: 2;
   }
 
   @media (max-width: 619px) {
-    --columns: 1;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 14px;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 4px var(--gutter) 22px;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 }
 
-.style-picker-gallery {
-  align-self: center;
-  padding: 10px 4px;
-  font: 600 var(--text-base) / 1.5 var(--font-ui);
+.style-picker-more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+
+  @media (max-width: 619px) {
+    margin-top: 0;
+  }
+}
+
+.style-picker-shuffle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  font: 600 var(--text-md) / 1 var(--font-ui);
+  color: var(--fg-muted);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--bg-hover);
+    color: var(--fg);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
 }

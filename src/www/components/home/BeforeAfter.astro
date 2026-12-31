@@ -1,0 +1,55 @@
+---
+import BeforeAfter from './BeforeAfter';
+
+import { examples } from '@/www/lib/examples';
+
+const { locale, strings, t } = Astro.locals;
+
+const shown = await examples(locale, t);
+---
+
+<script is:inline define:vars={{ count: shown.length }}>
+  document.documentElement.dataset.example = Math.floor(Math.random() * count);
+</script>
+
+<section aria-label={t('Before and after')}>
+  <BeforeAfter
+    client:load
+    examples={shown}
+    strings={strings('www/components/home/')}
+  />
+</section>
+
+<script is:inline>
+  {
+    const { example } = document.documentElement.dataset;
+
+    for (const list of [
+      '.example-pictures',
+      '.example-style',
+      '.before-after .site-address',
+    ]) {
+      document.querySelectorAll(list)[example].hidden = false;
+    }
+
+    for (const image of document.querySelectorAll(
+      `[data-example-pictures="${example}"] img`,
+    )) {
+      image.fetchPriority = 'high';
+      image.loading = 'eager';
+    }
+  }
+</script>
+
+<noscript>
+  <style is:inline>
+    .example-pictures:first-child,
+    .example-style:first-child {
+      display: block !important;
+    }
+
+    .before-after .site-address:first-child {
+      display: inline-flex !important;
+    }
+  </style>
+</noscript>

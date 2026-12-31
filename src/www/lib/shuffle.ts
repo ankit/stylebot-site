@@ -3,9 +3,9 @@ import { resizedScreenshotUrl, screenshotSrcset } from '@/gallery/lib/api';
 import { CARD_COUNT, type WelcomeStyle } from './welcome';
 
 // The screenshot's width on a card, for its img `sizes`: three columns, then
-// two, then one.
+// two, then a row to scroll.
 export const CARD_SIZES =
-  '(min-width: 1180px) 362px, (min-width: 900px) 32vw, (min-width: 620px) 48vw, 94vw';
+  '(min-width: 1180px) 362px, (min-width: 900px) 32vw, (min-width: 620px) 48vw, 80vw';
 
 // Where cards are at least this wide together, they gather into a pile.
 const PILE_MIN_WIDTH = 600;

@@ -92,7 +92,7 @@ const steps = [
 <Base
   title={t('Command line')}
   description={t(
-    'Control Stylebot from your terminal, or let a coding agent like Claude Code, Codex or Cursor restyle sites in your browser on your own subscription.',
+    'Control Stylebot from your terminal, or let a coding agent like Claude Code, Codex or Grok Build restyle sites in your browser on your own subscription.',
   )}
 >
   <main class="cli">
@@ -155,7 +155,7 @@ const steps = [
               <p
                 set:html={rich(
                   t(
-                    'In Cursor, Copilot in VS Code or another agent, copy <a href="{skill}">the skill’s folder</a> into the agent’s skills folder, such as <code>~/.cursor/skills/</code>.',
+                    'In Grok Build, Copilot in VS Code or another agent, copy <a href="{skill}">the skill’s folder</a> into the agent’s skills folder, such as <code>~/.agents/skills/</code>.',
                   ),
                   { skill: LINKS.skill },
                 )}

@@ -1,0 +1,48 @@
+---
+type Props = { title?: string; subtitle: string };
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="page-hero">
+  <h1>
+    <slot name="title">{title}</slot>
+  </h1>
+  <p>{subtitle}</p>
+  <slot />
+</div>
+
+<style>
+  .page-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 15px;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font: 700 var(--text-hero) / 1.04 var(--font-display);
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 42em;
+    margin: 16px 0 24px;
+    font: 400 var(--text-tagline) / 1.5 var(--font-ui);
+    color: var(--fg-muted);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 560px) {
+    .page-hero {
+      padding-top: clamp(11px, 1.95svh, 20px);
+    }
+
+    p {
+      margin: clamp(10px, 1.8svh, 16px) 0 clamp(16px, 2.7svh, 24px);
+    }
+  }
+</style>

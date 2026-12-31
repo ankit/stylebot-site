@@ -22,11 +22,18 @@ const COVERS_TIMEOUT_MS = 1000;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+const isOnScreen = (element: HTMLElement) => {
+  const { top, bottom } = element.getBoundingClientRect();
+
+  return top < innerHeight && bottom > 0;
+};
+
 /**
  * The styles to show: the most installed, a picked site's, or a random set dealt
- * by `shuffle`, which animates the cards in the element `gridRef` is on.
+ * by `shuffle`, which animates the cards in the element `gridRef` is on. With
+ * `random`, it starts with a random set too.
  */
-export function useShuffle(styles: Array<WelcomeStyle>) {
+export function useShuffle(styles: Array<WelcomeStyle>, random = false) {
   const [site, setSite] = useState<string | null>(null);
   const [dealt, setDealt] = useState(() => firstStyles(styles));
   const gridRef = useRef<HTMLDivElement>(null);
@@ -45,8 +52,29 @@ export function useShuffle(styles: Array<WelcomeStyle>) {
   // Picked ahead of the press, to load their screenshots.
   const next = useMemo(() => pickNext(styles, shown), [styles, shown]);
 
+  // The server can't pick at random, so its cards are swapped before they're
+  // scrolled to.
   useEffect(() => {
-    covers.current = preloadCovers(next);
+    if (random && gridRef.current && !isOnScreen(gridRef.current)) {
+      setDealt(pickNext(styles, []));
+    }
+  }, [styles, random]);
+
+  useEffect(() => {
+    if (!gridRef.current) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        covers.current = preloadCovers(next);
+        observer.disconnect();
+      }
+    });
+
+    observer.observe(gridRef.current);
+
+    return () => observer.disconnect();
   }, [next]);
 
   useLayoutEffect(() => {
@@ -85,6 +113,7 @@ export function useShuffle(styles: Array<WelcomeStyle>) {
       dealing.current = true;
     }
 
+    gridRef.current?.scrollTo({ left: 0 });
     setSite(null);
     setDealt(next);
   };

@@ -1,11 +1,12 @@
 ---
+import SectionHead from '@/www/components/SectionHead.astro';
 import Practice from '@/www/components/welcome/Practice';
 
 const { strings, t } = Astro.locals;
 ---
 
 <section id="make-your-own" class="own">
-  <h2>{t('Restyle any site yourself')}</h2>
+  <SectionHead title={t('Restyle any site yourself')} />
 
   <Practice client:visible strings={strings('www/components/welcome/')} />
 </section>
@@ -22,16 +23,6 @@ const { strings, t } = Astro.locals;
   }
 
   .own {
-    margin-top: 32px;
-    scroll-margin-top: 32px;
-    padding: 40px 0 56px;
-    border-top: 1px solid var(--border);
-  }
-
-  h2 {
-    margin: 0 0 28px;
-    font: 700 var(--text-2xl) / 1.1 var(--font-display);
-    letter-spacing: -0.03em;
-    text-wrap: balance;
+    scroll-margin-top: 56px;
   }
 </style>

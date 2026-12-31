@@ -10,7 +10,6 @@ const lightCode = {
   'code-brace': '#8b919c',
   'code-property': '#2a7f99',
   'code-value': '#9a6a1f',
-  'code-number': '#9a6a1f',
   'code-comment': '#8b919c',
 };
 
@@ -21,6 +20,7 @@ export const THEMES: Record<ThemeKey, Theme> = {
     'font-mono': geistMono,
     'bg-surface': '#ffffff',
     'bg-page': '#f7f8fa',
+    'bg-band': '#ffffff',
     'bg-muted': '#f5f6f8',
     'bg-hover': '#f2f3f6',
     'bg-track': '#eceef2',
@@ -46,6 +46,7 @@ export const THEMES: Record<ThemeKey, Theme> = {
     'font-mono': geistMono,
     'bg-surface': '#fbfaf6',
     'bg-page': '#f1efe8',
+    'bg-band': '#fbfaf6',
     'bg-muted': '#ebe8de',
     'bg-hover': '#e6e2d6',
     'bg-track': '#e1ddcf',
@@ -71,6 +72,7 @@ export const THEMES: Record<ThemeKey, Theme> = {
     'font-mono': geistMono,
     'bg-surface': '#1c1e22',
     'bg-page': '#15171a',
+    'bg-band': '#0f1113',
     'bg-muted': '#212429',
     'bg-hover': '#26292e',
     'bg-track': '#2a2d33',
@@ -92,7 +94,6 @@ export const THEMES: Record<ThemeKey, Theme> = {
     'code-brace': '#8b919c',
     'code-property': '#93d3e6',
     'code-value': '#f0d38a',
-    'code-number': '#f0d38a',
     'code-comment': '#7d8593',
   },
   'late-edition': {
@@ -102,6 +103,7 @@ export const THEMES: Record<ThemeKey, Theme> = {
     link: '#7db6c4',
     'bg-surface': '#17181b',
     'bg-page': '#0f1012',
+    'bg-band': '#090a0b',
     'bg-muted': '#1b1c20',
     'bg-hover': '#212226',
     'bg-track': '#27282d',
@@ -123,14 +125,13 @@ export const THEMES: Record<ThemeKey, Theme> = {
     'code-brace': '#787c84',
     'code-property': '#8fc0cb',
     'code-value': '#d9c18c',
-    'code-number': '#d9c18c',
     'code-comment': '#787c84',
   },
 };
 
 export const THEME_KEYS = Object.keys(THEMES) as Array<ThemeKey>;
 
-export const DARK_THEMES: Array<ThemeKey> = ['dark', 'late-edition'];
+const DARK_THEMES: Array<ThemeKey> = ['dark', 'late-edition'];
 
 export const STORAGE_KEY = 'stylebot-site-theme';
 
@@ -138,14 +139,6 @@ export const STORAGE_KEY = 'stylebot-site-theme';
 export const COOKIE_DOMAIN = 'stylebot.dev';
 
 export const COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
-
-/**
- * Whether a theme has a dark page, which also switches the product mocks
- * to the dark editor palette.
- */
-export function isDarkTheme(key: string): boolean {
-  return DARK_THEMES.includes(key as ThemeKey);
-}
 
 function vars(theme: Theme): string {
   return Object.entries(theme)

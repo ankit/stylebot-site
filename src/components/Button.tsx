@@ -5,7 +5,7 @@ import './Button.css';
 export type ButtonStyle = {
   // The `danger` ones are for an action that removes something.
   variant?: 'primary' | 'outline' | 'danger' | 'danger-outline';
-  size?: 'md' | 'sm';
+  size?: 'lg' | 'md' | 'sm';
 };
 
 type Props = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> &
@@ -21,8 +21,8 @@ export function buttonClass({
 }: ButtonStyle & { class?: unknown }) {
   const classes = ['btn', `btn-${variant}`];
 
-  if (size === 'sm') {
-    classes.push('btn-sm');
+  if (size !== 'md') {
+    classes.push(`btn-${size}`);
   }
 
   if (className) {

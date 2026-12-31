@@ -1,0 +1,30 @@
+---
+type Props = { title: string; subtitle?: string };
+
+const { title, subtitle } = Astro.props;
+---
+
+<div class="section-heading">
+  <h2>{title}</h2>
+  {subtitle && <p>{subtitle}</p>}
+</div>
+
+<style>
+  .section-heading {
+    text-align: center;
+  }
+
+  h2 {
+    margin: 0;
+    font: 700 var(--text-heading) / 1.12 var(--font-display);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 10px 0 0;
+    font: 400 var(--text-lead) / 1.5 var(--font-ui);
+    color: var(--fg-muted);
+    text-wrap: pretty;
+  }
+</style>

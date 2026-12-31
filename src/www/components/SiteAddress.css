@@ -1,0 +1,16 @@
+.site-address {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: 100%;
+  vertical-align: top;
+
+  &[hidden] {
+    display: none;
+  }
+
+  > span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

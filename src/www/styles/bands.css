@@ -1,0 +1,22 @@
+.banded {
+  > section {
+    padding-block: var(--space-section);
+  }
+
+  > section:first-of-type {
+    margin-top: var(--space-section);
+  }
+
+  > section:nth-of-type(odd) {
+    border-image: linear-gradient(
+        var(--border) 1px,
+        var(--bg-band) 1px calc(100% - 1px),
+        var(--border) calc(100% - 1px)
+      )
+      fill 0 / 0 / 0 100vmax;
+  }
+
+  + .container .site-footer {
+    margin-top: 0;
+  }
+}

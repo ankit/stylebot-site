@@ -1,3 +1,5 @@
+@import './StyleShot.css';
+
 .style-card {
   min-width: 0;
   display: flex;
@@ -20,33 +22,6 @@
 .style-card:hover .style-card-frame {
   border-color: var(--border-strong);
   box-shadow: var(--shadow-card);
-}
-
-.style-card-bar {
-  height: 28px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 0 10px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-hover);
-  font: 500 var(--text-xs) / 1.4 var(--font-ui);
-  color: var(--fg-secondary);
-
-  span {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-.style-card-shot {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
-  background: var(--bg-track);
 }
 
 .style-card-name,
@@ -107,8 +82,8 @@
 }
 
 .style-card.is-skeleton {
-  .style-card-bar,
-  .style-card-shot,
+  .style-shot-bar,
+  .style-shot-image,
   .style-card-line {
     animation: style-card-pulse 1.4s ease-in-out infinite;
   }

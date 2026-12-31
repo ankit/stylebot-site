@@ -12,6 +12,7 @@ import StoreLink from './StoreLink.astro';
 import LanguageMenu from './LanguageMenu.astro';
 
 type Props = {
+  // For the homepage: a store button, shown once its main one scrolls away.
   storeCta?: boolean;
   install?: boolean;
   // For another site on the header: the logo's label and a tag beside it.
@@ -26,10 +27,13 @@ const {
   homeLabel = t('Stylebot home'),
   tag,
 } = Astro.props;
+
+// Without its own button on phones, the header has room for the logo's name.
+const roomy = !Astro.slots.has('actions') && (storeCta || !install);
 ---
 
 <header class="site-header">
-  <div class="site-header-inner">
+  <div class:list={['site-header-inner', { 'is-roomy': roomy }]}>
     <Logo client:idle href={path('/')} label={homeLabel} tag={tag} />
     <div class="header-actions">
       <LanguageMenu />
@@ -53,11 +57,7 @@ const {
               class="header-store"
             />
           ) : (
-            <ButtonLink
-              href={path('/#install')}
-              size="sm"
-              class="header-install"
-            >
+            <ButtonLink href={path('/')} size="sm" class="header-install">
               {t('Install')}
             </ButtonLink>
           ))}
@@ -73,6 +73,19 @@ const {
 
   window.addEventListener('scroll', update, { passive: true });
   update();
+
+  const heroButton = document.querySelector('.page-hero [data-store-slot]');
+
+  if (heroButton) {
+    new IntersectionObserver(
+      ([{ isIntersecting, boundingClientRect }]) =>
+        header.classList.toggle(
+          'is-past-hero',
+          !isIntersecting && boundingClientRect.top < header.clientHeight,
+        ),
+      { rootMargin: `-${header.clientHeight}px 0px 0px` },
+    ).observe(heroButton);
+  }
 </script>
 
 <style>
@@ -142,6 +155,23 @@ const {
     color: var(--fg);
   }
 
+  .site-header:not(.is-past-hero) :global(.header-store) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .header-actions :global(.header-store) {
+      animation: header-store-appear 0.2s ease-out;
+    }
+  }
+
+  @keyframes header-store-appear {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+
   @media (max-width: 639px) {
     .header-actions :global(.header-store) {
       display: none;
@@ -149,7 +179,7 @@ const {
   }
 
   @media (max-width: 420px) {
-    .site-header-inner:not(:has(:global(.header-store))) :global(.logo-name) {
+    .site-header-inner:not(.is-roomy) :global(.logo-name) {
       display: none;
     }
 

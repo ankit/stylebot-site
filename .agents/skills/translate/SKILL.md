@@ -31,17 +31,14 @@ Node 24 (`.nvmrc`).
    string that matches an extension string, with the extension's
    translation, from the snapshot in `scripts/extension-strings.json`; run
    `yarn sync:extension-strings` first if the extension's strings changed
-   since it was taken. Mock UI in the demo and feature cards must use it
-   exactly.
+   since it was taken. Mock UI must use it exactly.
 3. **Site-specific rules:**
-   - The demos' sample news story is translated the same way in both demos
-     (`components/demo/` and `components/cli/CliDemo.tsx`). The paper's name,
-     The Harbour Post, stays, as do CLI output, commands, theme and site
-     names, and profile names that appear in screenshots.
+   - CLI output, commands, theme and site names, and profile names that appear
+     in screenshots stay in English.
    - The title word ("Restyle") is a button that cycles through decorative
      fonts: keep it one short word, and put `{word}` first in the title
      where the language allows, since wider fonts grow it to the left. A new
-     script may need its own font set in `[...lang]/index.astro`.
+     script may need its own font set in `src/www/lib/restyle.ts`.
    - Numbers, dates and times follow the locale (`200.000+`, `23:41`).
    - Localized pages tell browsers not to translate them, so a mistranslation
      there is what visitors see.

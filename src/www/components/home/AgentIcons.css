@@ -1,0 +1,11 @@
+.agent-icons {
+  display: flex;
+  gap: 18px;
+  color: var(--fg-secondary);
+
+  svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+  }
+}

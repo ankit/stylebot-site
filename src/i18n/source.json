@@ -1,41 +1,16 @@
 [
   {
-    "text": "— Ines Varga, route planner",
-    "note": "A made-up person; keep the name",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "…and the color.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
-    "text": "“Nobody books this to save time. They book it to lose a little.”",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "{count} installs",
     "files": [
       "src/gallery/components/MyStyleInstalls.tsx"
     ]
   },
   {
-    "text": "{current} / {total}",
-    "note": "The current step out of the total, e.g. \"2 / 6\"",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "{name} for {site}",
     "note": "A style's page title in search results and tabs: its name, then the site it restyles, such as “Quiet Reel for YouTube”.",
     "files": [
-      "src/gallery/lib/titles.ts"
+      "src/gallery/lib/titles.ts",
+      "src/www/components/welcome/WelcomeCardName.tsx"
     ]
   },
   {
@@ -57,10 +32,10 @@
     ]
   },
   {
-    "text": "{profile} starts clean. {defaultProfile} is still saved.",
-    "note": "{profile} is the new profile's name; {defaultProfile} is \"Default\"",
+    "text": "{site} as it normally looks",
+    "note": "Describes a picture of a website, such as YouTube",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -87,7 +62,7 @@
     "text": "{word} any website.",
     "note": "{word} is the title word (\"Restyle\"), a button that switches its own font each time it's clicked. Keep {word} at the start where the language allows: wider fonts grow it to the left.",
     "files": [
-      "src/www/pages/[...lang]/index.astro"
+      "src/www/components/home/RestyleTitle.astro"
     ]
   },
   {
@@ -103,24 +78,6 @@
     ]
   },
   {
-    "text": "1:04 AM",
-    "files": [
-      "src/www/components/HistoryMock.astro"
-    ]
-  },
-  {
-    "text": "11:41 PM",
-    "files": [
-      "src/www/components/HistoryMock.astro"
-    ]
-  },
-  {
-    "text": "12:41 AM",
-    "files": [
-      "src/www/components/HistoryMock.astro"
-    ]
-  },
-  {
     "text": "404 Not Found",
     "files": [
       "src/www/components/NotFound.tsx"
@@ -130,6 +87,30 @@
     "text": "A cleaner popup",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
+    ]
+  },
+  {
+    "text": "A dark mode that lets the movie posters stand out.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
+    "text": "A dark mode with a readable serif and fewer sidebars.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
+    "text": "A dark mode with serif titles and no Shorts.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
+    "text": "A grid of videos instead of a list, shown here in dark mode.",
+    "files": [
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -148,6 +129,18 @@
     "text": "A new stylebot.dev",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
+    ]
+  },
+  {
+    "text": "A new title color being typed into the CSS",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "A purple Windows 95 look with stars.",
+    "files": [
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -175,6 +168,18 @@
     ]
   },
   {
+    "text": "A terminal look, here in Kanagawa colors.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
+    "text": "A Wikipedia article about the red panda with its title highlighted, and the Stylebot editor ready to pick something",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
     "text": "A–Z",
     "note": "Sorts sites alphabetically by name.",
     "files": [
@@ -186,12 +191,6 @@
     "files": [
       "src/gallery/components/GetStylebotCard.tsx",
       "src/gallery/components/PublishUnavailable.tsx"
-    ]
-  },
-  {
-    "text": "Ad",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx"
     ]
   },
   {
@@ -225,7 +224,7 @@
   {
     "text": "After",
     "files": [
-      "src/www/components/cli/CliDemo.tsx"
+      "src/www/components/home/ExamplePictures.tsx"
     ]
   },
   {
@@ -255,7 +254,7 @@
   {
     "text": "Also on {first}, {second} and {third}",
     "files": [
-      "src/www/pages/[...lang]/index.astro"
+      "src/www/components/InstallButtons.astro"
     ]
   },
   {
@@ -344,34 +343,21 @@
     ]
   },
   {
-    "text": "Back to {defaultProfile}. One site, two looks.",
-    "note": "{defaultProfile} is the default profile's name, \"Default\"",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
-    "text": "Background",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Backup",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
     ]
   },
   {
-    "text": "Basic",
+    "text": "Before",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/components/home/ExamplePictures.tsx"
     ]
   },
   {
-    "text": "Before",
+    "text": "Before and after",
     "files": [
-      "src/www/components/cli/CliDemo.tsx"
+      "src/www/components/home/BeforeAfter.astro"
     ]
   },
   {
@@ -392,24 +378,6 @@
     "note": "Opens the screenshot full size to mark parts to blur.",
     "files": [
       "src/gallery/components/ScreenshotSlotMenu.tsx"
-    ]
-  },
-  {
-    "text": "Bold",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Bookings on the first reopened line sold out for the summer within a week. Most passengers are under forty, and many have never taken a sleeper of any kind. Operators say the cabins fill first, then the reclining seats, then the deck.",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Border",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -434,7 +402,6 @@
   {
     "text": "Browse the Gallery →",
     "files": [
-      "src/www/components/FeaturedStyles.astro",
       "src/www/components/welcome/StylePicker.tsx",
       "src/www/pages/[...lang]/releases/4.1.astro"
     ]
@@ -449,6 +416,7 @@
     "text": "by {author}",
     "note": "{author} is the username of the person who made a style",
     "files": [
+      "src/www/components/home/ExampleStyle.tsx",
       "src/www/components/welcome/WelcomeCard.tsx"
     ]
   },
@@ -465,12 +433,6 @@
       "src/gallery/components/DeleteStyleDialog.tsx",
       "src/gallery/components/DiscardEditsDialog.tsx",
       "src/gallery/components/ReportDialog.tsx"
-    ]
-  },
-  {
-    "text": "Case",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -529,6 +491,13 @@
     ]
   },
   {
+    "text": "Checked how it looks",
+    "note": "A coding agent says what it did, in a chat.",
+    "files": [
+      "src/www/components/home/AgentChat.tsx"
+    ]
+  },
+  {
     "text": "Choose <strong>Publish to Gallery</strong> from a style’s <strong>⋯</strong> menu in the popup, or from the editor’s <strong>⋯</strong> menu, and sign in with Google. Your edits stay on your computer until you publish an update.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -566,6 +535,12 @@
     ]
   },
   {
+    "text": "Click anything to change it, and it stays that way every time you visit.",
+    "files": [
+      "src/www/pages/[...lang]/index.astro"
+    ]
+  },
+  {
     "text": "Click its icon in the toolbar, or press {keys}.",
     "note": "{keys} is the keyboard shortcut, shown as keycaps: Alt Shift M or ⌥ ⇧ M",
     "files": [
@@ -576,13 +551,6 @@
     "text": "Click the headline",
     "files": [
       "src/www/components/welcome/Practice.tsx"
-    ]
-  },
-  {
-    "text": "Click the icon, or press {keys}.",
-    "note": "{keys} is the keyboard shortcut, shown as Alt+Shift+M or ⌥⇧M",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -598,29 +566,10 @@
     ]
   },
   {
-    "text": "Click the Stylebot icon, then Style this page.",
-    "note": "\"Style this page\" is the popup's button.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Click to restyle",
     "note": "Tooltip on the title word (\"Restyle\").",
     "files": [
-      "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
-    "text": "Click to select. Fields show its current styles.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
-    "text": "Click to select. The selector fills in for you.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/components/home/RestyleTitle.astro"
     ]
   },
   {
@@ -641,7 +590,7 @@
   {
     "text": "Code",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/lib/scenes.ts"
     ]
   },
   {
@@ -654,12 +603,6 @@
     "text": "Color palettes and an eyedropper",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
-    ]
-  },
-  {
-    "text": "Colors",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -690,12 +633,6 @@
     ]
   },
   {
-    "text": "Connect Google Drive and your styles follow you to every computer you sign in to. Stylebot syncs every 30 minutes and right after you edit.",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
     "text": "Connect Google Drive in Options. Your styles, including profiles, sync every 30 minutes and shortly after you edit. Stylebot only sees the files it creates in your Drive.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -720,7 +657,7 @@
     ]
   },
   {
-    "text": "Control Stylebot from your terminal, or let a coding agent like Claude Code, Codex or Cursor restyle sites in your browser on your own subscription.",
+    "text": "Control Stylebot from your terminal, or let a coding agent like Claude Code, Codex or Grok Build restyle sites in your browser on your own subscription.",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
     ]
@@ -882,16 +819,9 @@
     ]
   },
   {
-    "text": "Create a profile for a new look.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Create profile",
     "files": [
       "src/components/PublishMock.tsx",
-      "src/www/components/demo/Demo.tsx",
       "src/www/components/manual/ProfilesMock.astro"
     ]
   },
@@ -915,21 +845,9 @@
     ]
   },
   {
-    "text": "Current",
-    "files": [
-      "src/www/components/HistoryMock.astro"
-    ]
-  },
-  {
     "text": "Dark",
     "files": [
       "src/theme/ThemeMenu.tsx"
-    ]
-  },
-  {
-    "text": "Dark background, warmer text, larger serif body. Ad removed.",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx"
     ]
   },
   {
@@ -947,14 +865,6 @@
   },
   {
     "text": "Default",
-    "context": "font",
-    "note": "The font picker's value when no font is set",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Default",
     "context": "option",
     "note": "Marks the choice a style option starts with.",
     "files": [
@@ -966,9 +876,7 @@
     "context": "profile",
     "note": "The name of a style's unnamed profile, as Stylebot calls it.",
     "files": [
-      "src/gallery/components/UnpublishedRow.tsx",
-      "src/www/components/demo/Demo.tsx",
-      "src/www/components/demo/scenes.ts"
+      "src/gallery/components/UnpublishedRow.tsx"
     ]
   },
   {
@@ -985,12 +893,6 @@
     "text": "Delete {name}?",
     "files": [
       "src/gallery/components/DeleteStyleDialog.tsx"
-    ]
-  },
-  {
-    "text": "Deleted",
-    "files": [
-      "src/www/components/HistoryMock.astro"
     ]
   },
   {
@@ -1030,17 +932,17 @@
     ]
   },
   {
-    "text": "Don’t see it? Click {icon} and pin it.",
-    "note": "{icon} is a picture of the browser's extensions button, a puzzle piece; \"it\" is Stylebot's icon",
-    "files": [
-      "src/www/components/welcome/PinHint.tsx"
-    ]
-  },
-  {
     "text": "Done",
     "note": "Closes the full-size screenshot, keeping the areas marked to blur.",
     "files": [
       "src/gallery/components/ScreenshotBlur.tsx"
+    ]
+  },
+  {
+    "text": "Done. I made the titles larger and the numbers orange. Want the text bigger too?",
+    "note": "The coding agent's answer, in a chat.",
+    "files": [
+      "src/www/components/home/AgentChat.tsx"
     ]
   },
   {
@@ -1056,9 +958,9 @@
     ]
   },
   {
-    "text": "Each field shows the element’s current computed value.",
+    "text": "Drag to compare before and after",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/components/home/BeforeAfter.tsx"
     ]
   },
   {
@@ -1087,6 +989,12 @@
     ]
   },
   {
+    "text": "Edit any page visually",
+    "files": [
+      "src/www/pages/[...lang]/index.astro"
+    ]
+  },
+  {
     "text": "Edit screenshot {number}",
     "note": "The Edit button under a screenshot, for screen readers; {number} is 1 for the cover, up to 4.",
     "files": [
@@ -1104,14 +1012,7 @@
     "text": "Edited",
     "note": "A badge on a style you installed and then changed in Stylebot.",
     "files": [
-      "src/gallery/components/InstalledStatus.tsx",
-      "src/www/components/HistoryMock.astro"
-    ]
-  },
-  {
-    "text": "Effects",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/gallery/components/InstalledStatus.tsx"
     ]
   },
   {
@@ -1152,21 +1053,9 @@
     ]
   },
   {
-    "text": "Every change is plain CSS, saved for this site.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Every change on this computer is kept in Options, including ones that arrive through sync. Restore any earlier version, for some sites or all of them.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
-    "text": "Every change to your styles is kept, newest first. Open an entry to see what changed and restore it in one click.",
-    "files": [
-      "src/www/components/Features.astro"
     ]
   },
   {
@@ -1183,12 +1072,6 @@
     ]
   },
   {
-    "text": "Everything else you get.",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
     "text": "Everything under a path. ** matches anything, including /.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
@@ -1201,12 +1084,6 @@
     ]
   },
   {
-    "text": "Extensions",
-    "files": [
-      "src/www/components/welcome/PinHint.tsx"
-    ]
-  },
-  {
     "text": "Faster activation, applying before the rest of the page loads",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
@@ -1216,13 +1093,6 @@
     "text": "Faster, flicker-free styling",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
-    ]
-  },
-  {
-    "text": "Feature tour",
-    "note": "Headlines of the swipeable feature cards on phones, each over a screenshot of the feature.",
-    "files": [
-      "src/www/components/FeatureTour.astro"
     ]
   },
   {
@@ -1245,6 +1115,12 @@
     ]
   },
   {
+    "text": "Find one for a site you use, then change anything you like.",
+    "files": [
+      "src/www/pages/[...lang]/index.astro"
+    ]
+  },
+  {
     "text": "Foldable blocks in the code editor, with the current selector pinned as you scroll, and a restyled search and color picker",
     "files": [
       "src/www/pages/[...lang]/releases/4.1.astro"
@@ -1258,16 +1134,17 @@
     ]
   },
   {
-    "text": "Font",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Font weight in the editor’s Basic tab",
     "note": "\"Basic\" is a tab in Stylebot's editor; use the extension's own translation.",
     "files": [
       "src/www/pages/[...lang]/releases/4.1.astro"
+    ]
+  },
+  {
+    "text": "Footer",
+    "note": "Names the links at the bottom of every page, for screen readers.",
+    "files": [
+      "src/components/Footer.astro"
     ]
   },
   {
@@ -1283,9 +1160,9 @@
     ]
   },
   {
-    "text": "Free and open source since 2011. No account and no tracking. Your styles live in your browser, and the code is on GitHub.",
+    "text": "Free and open source since 2011",
     "files": [
-      "src/www/pages/[...lang]/index.astro"
+      "src/components/Footer.astro"
     ]
   },
   {
@@ -1299,11 +1176,9 @@
     "note": "Column heading over where each of your styles stands in the Gallery. A short tag next to the Stylebot logo, naming this part of the site.",
     "files": [
       "functions/_lib/content.ts",
-      "src/components/Footer.astro",
       "src/components/Header.astro",
       "src/gallery/components/MyStyleList.tsx",
       "src/gallery/layouts/Gallery.astro",
-      "src/www/components/Features.astro",
       "src/www/components/GalleryMock.astro",
       "src/www/pages/[...lang]/manual.astro",
       "src/www/pages/[...lang]/privacy.astro",
@@ -1332,20 +1207,6 @@
     "text": "Getting started",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
-    "text": "Give it a newspaper look.",
-    "note": "The new profile, \"Newspaper\", gets a newspaper-like style.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
-    "text": "Give it a warm dark look.",
-    "note": "On a dark page the new profile, \"Night owl\", gets a warm dark theme instead.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -1398,6 +1259,12 @@
     ]
   },
   {
+    "text": "Hacker News restyled like a dark magazine, with large serif titles, big orange numbers and thin lines between stories",
+    "files": [
+      "src/www/components/home/AgentWindow.tsx"
+    ]
+  },
+  {
     "text": "Hard to use",
     "files": [
       "src/www/components/GoodbyeFeedback.tsx"
@@ -1413,13 +1280,13 @@
   {
     "text": "Hide",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/lib/scenes.ts"
     ]
   },
   {
-    "text": "Hover to see what can be styled.",
+    "text": "Hide the clutter, make pages easier to read, or give a site a whole new look.",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/pages/[...lang]/index.astro"
     ]
   },
   {
@@ -1465,7 +1332,7 @@
     ]
   },
   {
-    "text": "In Cursor, Copilot in VS Code or another agent, copy <a href=\"{skill}\">the skill’s folder</a> into the agent’s skills folder, such as <code>~/.cursor/skills/</code>.",
+    "text": "In Grok Build, Copilot in VS Code or another agent, copy <a href=\"{skill}\">the skill’s folder</a> into the agent’s skills folder, such as <code>~/.agents/skills/</code>.",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
     ]
@@ -1493,13 +1360,6 @@
     "files": [
       "src/components/Header.astro",
       "src/www/components/GalleryMock.astro"
-    ]
-  },
-  {
-    "text": "Install Stylebot",
-    "context": "heading",
-    "files": [
-      "src/www/pages/[...lang]/index.astro"
     ]
   },
   {
@@ -1578,12 +1438,6 @@
     ]
   },
   {
-    "text": "Jump to this point",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "just now",
     "note": "Less than a minute ago. Shown on its own, and as the {time} in \"Updated {time}\".",
     "files": [
@@ -1621,6 +1475,12 @@
     ]
   },
   {
+    "text": "Laid out like a newspaper.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
     "text": "Language",
     "files": [
       "src/components/LanguageMenu.astro"
@@ -1647,7 +1507,7 @@
   {
     "text": "Layout",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/lib/scenes.ts"
     ]
   },
   {
@@ -1683,17 +1543,17 @@
     ]
   },
   {
-    "text": "make {site} easier to read at night",
-    "note": "What the person asks the agent; {site} is the site's address.",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx"
-    ]
-  },
-  {
     "text": "Make cover",
     "note": "Makes this screenshot the style's first, the one shown on its card.",
     "files": [
       "src/gallery/components/ScreenshotPicker.tsx"
+    ]
+  },
+  {
+    "text": "Make Hacker News look like a magazine, in dark mode.",
+    "note": "What someone asks a coding agent for, in a chat.",
+    "files": [
+      "src/www/components/home/AgentChat.tsx"
     ]
   },
   {
@@ -1722,13 +1582,6 @@
     ]
   },
   {
-    "text": "Marta Linde · Sep 24 · 6 min read",
-    "note": "A made-up author, date and reading time; keep the name",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Message",
     "files": [
       "src/www/components/SendFeedback.tsx"
@@ -1754,16 +1607,10 @@
     ]
   },
   {
-    "text": "More properties",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "More sites",
     "note": "The last of a row of buttons with websites' names; it opens the list of all sites",
     "files": [
-      "src/www/components/welcome/StylePicker.tsx"
+      "src/www/components/welcome/StylePickerSites.tsx"
     ]
   },
   {
@@ -1811,38 +1658,9 @@
     ]
   },
   {
-    "text": "News",
-    "note": "The sample news article on the demo's page; the same story as the CLI demo's article, so translate both the same way. \"The Harbour Post\" is the paper's name.",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Newspaper",
-    "note": "The name the visitor types for the profile they create, for a newspaper-like look",
-    "files": [
-      "src/www/components/demo/Demo.tsx",
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Newsprint",
     "files": [
       "src/theme/ThemeMenu.tsx"
-    ]
-  },
-  {
-    "text": "Next feature",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
-    "text": "Night owl",
-    "note": "The same profile's name on a dark page, where it gets a warm dark theme; matches the extension's \"Night owl\" suggestion",
-    "files": [
-      "src/www/components/demo/Demo.tsx",
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -1879,22 +1697,9 @@
     ]
   },
   {
-    "text": "No styles yet",
-    "note": "Shown as a CSS comment in an empty code editor",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "No styles yet.",
     "files": [
       "src/gallery/components/Browse.tsx"
-    ]
-  },
-  {
-    "text": "None",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -1937,21 +1742,9 @@
     ]
   },
   {
-    "text": "Only",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Only moderators see reports. Each account counts once.",
     "files": [
       "src/gallery/components/ReportDialog.tsx"
-    ]
-  },
-  {
-    "text": "Open one to preview it on its site and install it.",
-    "files": [
-      "src/www/components/FeaturedStyles.astro"
     ]
   },
   {
@@ -1961,21 +1754,9 @@
     ]
   },
   {
-    "text": "Open Stylebot on a site and it suggests popular styles from the Gallery. Preview one on the page, then install it. Made one you like? Publish it from its ⋯ menu in the popup or the editor.",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
     "text": "Open Stylebot on a site to see the styles people have published for it.",
     "files": [
       "src/www/pages/[...lang]/releases/4.1.astro"
-    ]
-  },
-  {
-    "text": "Open the editor",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -1983,6 +1764,13 @@
     "files": [
       "src/gallery/components/PreviewCard.tsx",
       "src/www/components/welcome/WelcomePreview.tsx"
+    ]
+  },
+  {
+    "text": "Opened the page",
+    "note": "A coding agent says what it did, in a chat.",
+    "files": [
+      "src/www/components/home/AgentChat.tsx"
     ]
   },
   {
@@ -2020,19 +1808,6 @@
     ]
   },
   {
-    "text": "Or let your coding agent do it",
-    "files": [
-      "src/www/components/welcome/AskAgent.astro"
-    ]
-  },
-  {
-    "text": "Or press {keys} to open it directly.",
-    "note": "{keys} is the keyboard shortcut, shown as Alt+Shift+M or ⌥⇧M",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Or restyle it yourself",
     "files": [
       "src/www/pages/[...lang]/welcome.astro"
@@ -2042,12 +1817,6 @@
     "text": "Or skip marking and just ask your agent for a look, such as “give Hacker News a dark theme”.",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
-    ]
-  },
-  {
-    "text": "Or write CSS by hand.",
-    "files": [
-      "src/www/components/demo/scenes.ts"
     ]
   },
   {
@@ -2092,46 +1861,27 @@
     ]
   },
   {
-    "text": "People love Stylebot",
-    "files": [
-      "src/www/components/Quotes.astro"
-    ]
-  },
-  {
     "text": "Pick a site you use and see it in a new style.",
     "files": [
       "src/www/pages/[...lang]/welcome.astro"
     ]
   },
   {
-    "text": "Pick an element",
-    "context": "step",
+    "text": "Pick a style from the Gallery",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/pages/[...lang]/index.astro"
     ]
   },
   {
-    "text": "Pick anything on the page",
+    "text": "Pink backgrounds and buttons.",
     "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Point at anything. Restyle it.",
-    "files": [
-      "src/www/components/FeatureTour.astro"
+      "src/www/lib/examples.ts"
     ]
   },
   {
     "text": "Point at something on a page and change it. Stylebot writes the CSS and loads it every time you come back. Free and open source for Chrome, Firefox, Safari and Edge.",
     "files": [
       "src/layouts/Base.astro",
-      "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
-    "text": "Point at something on the page and change it. Stylebot writes the CSS and loads your style every time you come back.",
-    "files": [
       "src/www/pages/[...lang]/index.astro"
     ]
   },
@@ -2167,12 +1917,6 @@
     ]
   },
   {
-    "text": "Previous feature",
-    "files": [
-      "src/www/components/Features.astro"
-    ]
-  },
-  {
     "text": "Prints the page’s visible elements as an outline.",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
@@ -2195,7 +1939,6 @@
   {
     "text": "Profiles",
     "files": [
-      "src/www/components/demo/scenes.ts",
       "src/www/pages/[...lang]/manual.astro",
       "src/www/pages/[...lang]/releases/4.0.astro"
     ]
@@ -2277,7 +2020,6 @@
   {
     "text": "Readability",
     "files": [
-      "src/www/components/demo/Demo.tsx",
       "src/www/pages/[...lang]/manual.astro"
     ]
   },
@@ -2382,12 +2124,6 @@
     ]
   },
   {
-    "text": "Reset",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Resize the Stylebot editor",
     "files": [
       "src/www/pages/[...lang]/releases/3.1.astro"
@@ -2413,9 +2149,9 @@
     ]
   },
   {
-    "text": "Safari needs macOS 15 or later.",
+    "text": "Roomier text in a book serif, here in Catppuccin colors.",
     "files": [
-      "src/www/pages/[...lang]/index.astro"
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -2427,18 +2163,18 @@
     ]
   },
   {
-    "text": "Save different looks for the same site.",
-    "note": "Also the scene's first caption",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Saved",
     "note": "A tag on the page after saving a style's name, description or screenshot without a new version.",
     "files": [
       "src/gallery/components/EditForm.tsx",
       "src/gallery/components/PublishedNotice.tsx"
+    ]
+  },
+  {
+    "text": "Saved a new style",
+    "note": "A coding agent says what it did, in a chat.",
+    "files": [
+      "src/www/components/home/AgentChat.tsx"
     ]
   },
   {
@@ -2515,6 +2251,12 @@
     ]
   },
   {
+    "text": "See another style",
+    "files": [
+      "src/www/components/home/BeforeAfter.tsx"
+    ]
+  },
+  {
     "text": "See changes",
     "note": "Shows what a newer version of a style you installed changed.",
     "files": [
@@ -2546,17 +2288,16 @@
     ]
   },
   {
-    "text": "Set the size…",
+    "text": "Set up the CLI →",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/pages/[...lang]/releases/4.0.astro"
     ]
   },
   {
-    "text": "Set up the CLI →",
+    "text": "Set up your coding agent →",
     "files": [
-      "src/www/components/cli/CliSection.astro",
-      "src/www/components/welcome/AskAgent.astro",
-      "src/www/pages/[...lang]/releases/4.0.astro"
+      "src/www/components/home/AgentSection.astro",
+      "src/www/components/welcome/AskAgent.astro"
     ]
   },
   {
@@ -2621,8 +2362,7 @@
   {
     "text": "Sign in",
     "files": [
-      "src/gallery/components/SignInButton.tsx",
-      "src/www/components/demo/Demo.tsx"
+      "src/gallery/components/SignInButton.tsx"
     ]
   },
   {
@@ -2671,7 +2411,7 @@
   {
     "text": "Sites",
     "files": [
-      "src/www/components/welcome/StylePicker.tsx"
+      "src/www/components/welcome/StylePickerSites.tsx"
     ]
   },
   {
@@ -2687,15 +2427,21 @@
     ]
   },
   {
-    "text": "Size",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Smoother loading animation",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
+    ]
+  },
+  {
+    "text": "Soft greys with serif text and headings.",
+    "files": [
+      "src/www/lib/examples.ts"
+    ]
+  },
+  {
+    "text": "Softer colors, quieter photos and no right sidebar.",
+    "files": [
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -2748,12 +2494,6 @@
     ]
   },
   {
-    "text": "Style it",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Style not found",
     "files": [
       "functions/_lib/preview.ts",
@@ -2769,8 +2509,7 @@
   {
     "text": "Style this page",
     "files": [
-      "src/www/components/GalleryMock.astro",
-      "src/www/components/demo/Demo.tsx"
+      "src/www/components/GalleryMock.astro"
     ]
   },
   {
@@ -2847,12 +2586,6 @@
     ]
   },
   {
-    "text": "Stylebot has a CLI, so any agent that can run commands can restyle a site.",
-    "files": [
-      "src/www/components/cli/CliSection.astro"
-    ]
-  },
-  {
     "text": "Stylebot home",
     "files": [
       "src/components/Header.astro"
@@ -2883,13 +2616,6 @@
     ]
   },
   {
-    "text": "Stylebot runs on <strong>Chrome, Firefox, Safari and Edge</strong> on desktop.",
-    "note": "Shown on phones in place of the store buttons.",
-    "files": [
-      "src/www/pages/[...lang]/index.astro"
-    ]
-  },
-  {
     "text": "Stylebot version",
     "files": [
       "src/www/components/FeedbackDetails.tsx"
@@ -2897,13 +2623,15 @@
   },
   {
     "text": "Stylebot works in Chrome, Firefox, Safari and Edge on a computer.",
+    "note": "Shown on phones in place of the store buttons.",
     "files": [
       "src/gallery/components/GetStylebotCard.tsx",
-      "src/gallery/components/PublishUnavailable.tsx"
+      "src/gallery/components/PublishUnavailable.tsx",
+      "src/www/components/InstallButtons.astro"
     ]
   },
   {
-    "text": "stylebot.dev has no ads or cookies. Cloudflare hosts it, keeps server logs and counts visits without identifying you.",
+    "text": "stylebot.dev has no ads. Cloudflare hosts it, keeps server logs and counts visits without identifying you.",
     "files": [
       "src/www/pages/[...lang]/privacy.astro"
     ]
@@ -2960,12 +2688,6 @@
     ]
   },
   {
-    "text": "Styles from the Gallery",
-    "files": [
-      "src/www/components/FeaturedStyles.astro"
-    ]
-  },
-  {
     "text": "Styles made with {stylebot}. Get it for {store1}, {store2}, {store3} or {store4}.",
     "note": "{stylebot} links to stylebot.dev; {store1} to {store4} are Chrome, Firefox, Safari and Edge, each linking to its store.",
     "files": [
@@ -3012,13 +2734,6 @@
     ]
   },
   {
-    "text": "Switch between them anytime.",
-    "note": "\"them\" is the two profiles",
-    "files": [
-      "src/www/components/demo/scenes.ts"
-    ]
-  },
-  {
     "text": "Switch between them in Stylebot’s popup.",
     "note": "On a style that switches between light and dark in Stylebot's popup.",
     "files": [
@@ -3026,15 +2741,8 @@
     ]
   },
   {
-    "text": "Switch looks in a click.",
-    "files": [
-      "src/www/components/FeatureTour.astro"
-    ]
-  },
-  {
     "text": "Sync",
     "files": [
-      "src/www/components/Features.astro",
       "src/www/pages/[...lang]/releases/4.0.astro"
     ]
   },
@@ -3071,16 +2779,16 @@
     ]
   },
   {
-    "text": "Terminal · coding agent",
-    "note": "An animation of a coding agent restyling a made-up news site's article.",
+    "text": "Tell Claude Code, Codex, Grok Build or any other agent what you want, and it restyles the page in your browser.",
     "files": [
-      "src/www/components/cli/CliDemo.tsx"
+      "src/www/components/home/AgentSection.astro",
+      "src/www/components/welcome/AskAgent.astro"
     ]
   },
   {
     "text": "Text",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/lib/scenes.ts"
     ]
   },
   {
@@ -3138,21 +2846,21 @@
     ]
   },
   {
-    "text": "The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Cursor restyle sites right in your browser. It works in Firefox, and in Chrome, Edge and other Chromium browsers. The <a href=\"{cli}\">CLI page</a> walks through setup.",
+    "text": "The <code>stylebot</code> command lets a coding agent like Claude Code, Codex or Grok Build restyle sites right in your browser. It works in Firefox, and in Chrome, Edge and other Chromium browsers. The <a href=\"{cli}\">CLI page</a> walks through setup.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
-    "text": "The 22:40 from Rostock leaves without fanfare. By the time the port lights fall behind, most passengers have found their cabins and the bar has settled into a low murmur.",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx"
     ]
   },
   {
     "text": "The Basic tab, picking a link in a Wikipedia article",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
+    ]
+  },
+  {
+    "text": "The box of facts beside the article picked, with the Hide button in the editor",
+    "files": [
+      "src/www/lib/scenes.ts"
     ]
   },
   {
@@ -3186,15 +2894,15 @@
     ]
   },
   {
-    "text": "The page updates as you go.",
+    "text": "The new color typed in, and the title now green",
     "files": [
-      "src/www/components/welcome/Practice.tsx"
+      "src/www/lib/scenes.ts"
     ]
   },
   {
-    "text": "The page updates as you type.",
+    "text": "The page updates as you go.",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/components/welcome/Practice.tsx"
     ]
   },
   {
@@ -3210,13 +2918,6 @@
     ]
   },
   {
-    "text": "The quiet return of the night ferry",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "The redesigned Basic tab, styling Hacker News with a Newspaper profile",
     "note": "Newspaper is a profile name shown in the screenshot.",
     "files": [
@@ -3227,6 +2928,61 @@
     "text": "The requested URL was not found on this server.",
     "files": [
       "src/www/components/NotFound.tsx"
+    ]
+  },
+  {
+    "text": "The same article with a large photo, and the editor showing its size and margins",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with a larger photo, and the editor showing its size and margins",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with a slightly larger photo, and the editor showing its size and margins",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with a small photo, and the editor showing its size and margins",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with its box of facts highlighted, and the editor ready to pick something",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with its small photo highlighted, and the editor ready to pick something",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with the box of facts hidden, so the text fills the page",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same article with the editor’s Code tab open, showing the CSS behind the new look",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The same page with the {style} style",
+    "note": "Describes a picture of a website; {style} is a style's name, such as Calm YouTube",
+    "files": [
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -3245,6 +3001,18 @@
     "text": "The style this updates isn’t in your account. It may have been deleted, or published from another account.",
     "files": [
       "src/gallery/components/PublishFlow.tsx"
+    ]
+  },
+  {
+    "text": "The Stylebot editor beside a Wikipedia article about the red panda with a cream background and serif text. The large title is now orange",
+    "files": [
+      "src/www/lib/scenes.ts"
+    ]
+  },
+  {
+    "text": "The Stylebot editor beside a Wikipedia article about the red panda with a cream background and serif text. The large title is still black",
+    "files": [
+      "src/www/lib/scenes.ts"
     ]
   },
   {
@@ -3342,13 +3110,6 @@
     ]
   },
   {
-    "text": "Three operators are betting that travelers will trade speed for a cabin, a sea view and no airport.",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "To publish a style, choose Publish next to it on <a href=\"{unpublished}\">Not published</a>, or <strong>Publish to Gallery</strong> in Stylebot.",
     "note": "\"Not published\" is the Your styles tab's name; \"Publish to Gallery\" is the menu item's name in the extension.",
     "files": [
@@ -3360,12 +3121,6 @@
     "note": "\"Publish to Gallery\" is the menu item's name in the extension.",
     "files": [
       "src/gallery/components/MyStyleList.tsx"
-    ]
-  },
-  {
-    "text": "Today, Sep 25",
-    "files": [
-      "src/www/components/HistoryMock.astro"
     ]
   },
   {
@@ -3412,19 +3167,6 @@
     ]
   },
   {
-    "text": "Travel",
-    "files": [
-      "src/www/components/cli/CliDemo.tsx",
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
-    "text": "Travel · Long read",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
-    ]
-  },
-  {
     "text": "Try a new look on a site you use, or make your own.",
     "files": [
       "src/www/pages/[...lang]/welcome.astro"
@@ -3465,12 +3207,6 @@
     "text": "Turning on <q>Allow command line access</q> in Options lets apps running as you read your tabs, pages and styles, take screenshots and change your styles, over a local connection. What they read can reach the services they use, such as a coding agent's model.",
     "files": [
       "src/www/pages/[...lang]/privacy.astro"
-    ]
-  },
-  {
-    "text": "Twenty years after the last overnight crossing was cut, three operators are putting cabins back on the water. The pitch is simple: board after dinner, sleep through the crossing, and wake up in another country.",
-    "files": [
-      "src/www/components/demo/Demo.tsx"
     ]
   },
   {
@@ -3551,9 +3287,10 @@
     ]
   },
   {
-    "text": "Use the Basic controls or write CSS.",
+    "text": "Use Stylebot with your coding agent",
     "files": [
-      "src/www/components/demo/scenes.ts"
+      "src/www/components/home/AgentSection.astro",
+      "src/www/components/welcome/AskAgent.astro"
     ]
   },
   {
@@ -3572,12 +3309,6 @@
     "text": "Username",
     "files": [
       "src/gallery/components/ChangeUsernameDialog.tsx"
-    ]
-  },
-  {
-    "text": "Using a coding agent? Add the <a href=\"#cli\">CLI</a>:",
-    "files": [
-      "src/www/pages/[...lang]/index.astro"
     ]
   },
   {
@@ -3609,7 +3340,6 @@
   {
     "text": "Version history",
     "files": [
-      "src/www/components/Features.astro",
       "src/www/pages/[...lang]/manual.astro",
       "src/www/pages/[...lang]/releases/4.0.astro"
     ]
@@ -3652,9 +3382,9 @@
     ]
   },
   {
-    "text": "Weight",
+    "text": "Warm Gruvbox colors and serif headings.",
     "files": [
-      "src/www/components/demo/Demo.tsx"
+      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -3727,6 +3457,12 @@
     ]
   },
   {
+    "text": "What you can change",
+    "files": [
+      "src/www/components/home/EditorTabs.tsx"
+    ]
+  },
+  {
     "text": "What's new in {version}",
     "files": [
       "src/www/pages/[...lang]/releases/3.1.astro",
@@ -3778,27 +3514,9 @@
     ]
   },
   {
-    "text": "Works with Claude Code, Codex, Cursor and more.",
+    "text": "Why people use Stylebot",
     "files": [
-      "src/www/components/welcome/AskAgent.astro"
-    ]
-  },
-  {
-    "text": "Works with your coding agent",
-    "files": [
-      "src/www/components/cli/CliSection.astro"
-    ]
-  },
-  {
-    "text": "Write CSS when you want to.",
-    "files": [
-      "src/www/components/FeatureTour.astro"
-    ]
-  },
-  {
-    "text": "Yesterday, Sep 24",
-    "files": [
-      "src/www/components/HistoryMock.astro"
+      "src/www/components/Quotes.astro"
     ]
   },
   {

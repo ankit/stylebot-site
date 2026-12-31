@@ -11,8 +11,8 @@ export default function StyleCardSkeleton({ count, showSite = true }: Props) {
       {Array.from({ length: count }, (_, i) => (
         <div class="style-card is-skeleton" key={i} aria-hidden="true">
           <span class="style-card-frame">
-            {showSite && <span class="style-card-bar" />}
-            <span class="style-card-shot" />
+            {showSite && <span class="style-shot-bar" />}
+            <span class="style-shot-image" />
           </span>
           <span class="style-card-line" style={{ width: '60%' }} />
           <span class="style-card-line" style={{ width: '35%' }} />

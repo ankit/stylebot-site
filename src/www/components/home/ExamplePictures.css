@@ -1,0 +1,66 @@
+.example-pictures {
+  position: absolute;
+  inset: 0;
+
+  &[hidden] {
+    display: none;
+  }
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--crop);
+  }
+
+  img.is-after {
+    clip-path: inset(0 0 0 var(--position));
+  }
+}
+
+.example-label {
+  --label-bg: rgba(20, 22, 26, 0.82);
+  --label-fg: #fff;
+  --label-ring: transparent;
+
+  position: absolute;
+  bottom: 22px;
+  padding: 7px 12px;
+  border-radius: var(--radius-full);
+  background: var(--label-bg);
+  box-shadow: 0 0 0 1px var(--label-ring);
+  font: 600 var(--text-sm) / 1 var(--font-ui);
+  color: var(--label-fg);
+  transition: opacity 0.35s ease-out;
+
+  &.is-before {
+    left: 16px;
+  }
+
+  &.is-after {
+    right: 16px;
+  }
+
+  &.is-light {
+    --label-bg: rgba(255, 255, 255, 0.94);
+    --label-fg: #16181c;
+    --label-ring: rgba(20, 22, 26, 0.16);
+  }
+
+  @media (max-width: 800px) {
+    top: 14px;
+    bottom: auto;
+
+    &.is-light-on-top {
+      --label-bg: rgba(255, 255, 255, 0.94);
+      --label-fg: #16181c;
+      --label-ring: rgba(20, 22, 26, 0.16);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}

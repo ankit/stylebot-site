@@ -36,14 +36,16 @@ export default function WelcomePreview({ style, t }: Props) {
   if (availability !== 'available' || state.status === 'checking') {
     return (
       <div class="welcome-preview">
-        <ButtonLink href={style.href}>{label}</ButtonLink>
+        <ButtonLink href={style.href} target="_blank" rel="noopener" size="lg">
+          {label}
+        </ButtonLink>
       </div>
     );
   }
 
   return (
     <div class="welcome-preview">
-      <Button disabled={state.status === 'opening'} onClick={preview}>
+      <Button size="lg" disabled={state.status === 'opening'} onClick={preview}>
         {label}
       </Button>
 

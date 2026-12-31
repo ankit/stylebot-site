@@ -1,47 +1,39 @@
 ---
+import SectionHead from './SectionHead.astro';
+
 import { LONG_QUOTE, QUOTES } from '@/www/lib/quotes';
 
 const { t } = Astro.locals;
 ---
 
-<section id="voices" class="section">
-  <div class="section-inner quotes-inner">
-    <div class="section-head">
-      <h2 class="section-title">{t('People love Stylebot')}</h2>
-    </div>
-    <div class="quotes">
-      {QUOTES.slice(0, 3).map((quote) => (
-        <figure class="quote">
-          <blockquote
-            class:list={[
-              'quote-text',
-              { long: quote.text.length > LONG_QUOTE },
-            ]}
-          >
-            “{quote.text}”
-          </blockquote>
-          <figcaption class="quote-by">
-            <span class="quote-name" hidden={!quote.name}>
-              {quote.name}
-            </span>
-            <span class="quote-from">{quote.from}</span>
-          </figcaption>
-        </figure>
-      ))}
-    </div>
+<section class="quotes-section">
+  <SectionHead title={t('Why people use Stylebot')} />
+  <div class="quotes">
+    {QUOTES.slice(0, 3).map((quote) => (
+      <figure class="quote">
+        <blockquote
+          class:list={['quote-text', { long: quote.text.length > LONG_QUOTE }]}
+        >
+          “{quote.text}”
+        </blockquote>
+        <figcaption class="quote-by">
+          <span class="quote-name" hidden={!quote.name}>
+            {quote.name}
+          </span>
+          <span class="quote-from">{quote.from}</span>
+        </figcaption>
+      </figure>
+    ))}
   </div>
 </section>
 
 <style>
-  .quotes-inner {
-    padding-bottom: clamp(48px, 8vw, 64px);
-  }
-
   .quotes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: 16px;
     align-items: stretch;
+    margin-top: 28px;
   }
 
   .quote {
@@ -68,7 +60,7 @@ const { t } = Astro.locals;
   .quote-text {
     margin: 0;
     font:
-      400 20px/1.45 'Newsreader',
+      400 var(--text-quote) / 1.45 'Newsreader',
       Georgia,
       serif;
     letter-spacing: -0.005em;
@@ -122,7 +114,7 @@ const { t } = Astro.locals;
   const ROTATE_MS = 4200;
   const FADE_MS = 450;
 
-  const grid = document.querySelector<HTMLElement>('#voices .quotes')!;
+  const grid = document.querySelector<HTMLElement>('.quotes')!;
   const cards = [...grid.querySelectorAll<HTMLElement>('.quote')];
   const shown = cards.map((_, i) => i);
   let turn = 0;

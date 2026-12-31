@@ -1,21 +1,28 @@
 :root {
   --text-xs: 12px;
   --text-sm: 14px;
+  --text-md: 15px;
   --text-base: 16px;
   --text-lg: 18px;
   --text-xl: 24px;
   --text-2xl: clamp(28px, 3.4vw, 40px);
   --text-3xl: clamp(32px, 4.4vw, 48px);
   --text-4xl: clamp(40px, 5.6vw, 60px);
+  --text-hero: clamp(34px, 4.4vw, 56px);
+  --text-heading: clamp(25px, 2.4vw, 30px);
+  --text-tagline: clamp(17px, 20px - 0.25vw, 19px);
+  --text-lead: clamp(17px, 18.5px - 0.12vw, 18px);
+  --text-quote: clamp(19px, 22px - 0.25vw, 21px);
 
   --width-page: 1180px;
   --width-text: 720px;
-  --width-subtitle: 52ch;
   --gutter: clamp(16px, 4vw, 24px);
+  --space-section: clamp(56px, 6vw, 88px);
 
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
+  --radius-window: 14px;
   --radius-xl: 18px;
   --radius-full: 999px;
 
@@ -24,6 +31,7 @@
   --shadow-lg: 0 8px 24px rgba(25, 27, 31, 0.08);
   --shadow-xl: 0 12px 32px rgba(0, 0, 0, 0.16);
   --shadow-2xl: 0 18px 40px rgba(10, 14, 22, 0.22);
+  --shadow-window: 0 18px 48px -18px rgba(10, 14, 22, 0.28);
   --shadow-card:
     0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 24px -8px rgba(0, 0, 0, 0.16);
 

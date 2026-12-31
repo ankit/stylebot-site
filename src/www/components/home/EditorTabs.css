@@ -1,0 +1,57 @@
+.editor-tabs-buttons {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--fg) 9%, var(--bg-page));
+
+  @media (max-width: 559px) {
+    width: 100%;
+    max-width: 360px;
+  }
+
+  button {
+    min-width: 84px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    background: none;
+    font: 500 var(--text-md) / 1 var(--font-ui);
+    color: var(--fg-muted);
+    cursor: pointer;
+
+    @media (max-width: 559px) {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+  }
+
+  button:hover {
+    color: var(--fg);
+  }
+
+  button[aria-pressed='true'] {
+    border-color: var(--border-strong);
+    background: var(--bg-surface);
+    color: var(--fg);
+  }
+}
+
+.editor-tabs-window {
+  margin-top: 18px;
+}
+
+.editor-tabs-stage {
+  position: relative;
+  aspect-ratio: 1842 / 1124;
+  background: var(--bg-track);
+
+  @media (max-width: 559px) {
+    aspect-ratio: 1182 / 1096;
+  }
+}

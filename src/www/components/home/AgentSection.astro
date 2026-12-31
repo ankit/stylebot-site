@@ -1,0 +1,60 @@
+---
+import ButtonLink from '@/components/ButtonLink';
+import { LINKS } from '@/lib/links';
+
+import SectionHead from '@/www/components/SectionHead.astro';
+import { picture } from '@/www/lib/pictures';
+
+import AgentChat from './AgentChat';
+import AgentWindow from './AgentWindow';
+
+import hackerNews from '@/assets/home/agent-hacker-news.webp';
+
+const { path, strings, t } = Astro.locals;
+---
+
+<section class="agent">
+  <SectionHead
+    title={t('Use Stylebot with your coding agent')}
+    subtitle={t(
+      'Tell Claude Code, Codex, Grok Build or any other agent what you want, and it restyles the page in your browser.',
+    )}
+  />
+
+  <div class="agent-demo">
+    <AgentChat t={t} />
+
+    <AgentWindow
+      client:visible
+      picture={await picture(hackerNews, [660, 1320])}
+      strings={strings('www/components/home/')}
+    />
+  </div>
+
+  <div class="agent-link">
+    <ButtonLink href={path(LINKS.cli)} variant="outline" size="lg">
+      {t('Set up your coding agent →')}
+    </ButtonLink>
+  </div>
+</section>
+
+<style>
+  .agent-demo {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 14px 24px;
+    margin-top: 28px;
+  }
+
+  .agent-link {
+    margin-top: 22px;
+    text-align: center;
+  }
+
+  @media (max-width: 800px) {
+    .agent-demo {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 20px;
+    }
+  }
+</style>

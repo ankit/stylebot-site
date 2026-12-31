@@ -10,7 +10,7 @@ const { lang, locale, t } = Astro.locals;
 const updated = new Intl.DateTimeFormat(lang, {
   dateStyle: 'long',
   timeZone: 'UTC',
-}).format(Date.UTC(2026, 9, 27));
+}).format(Date.UTC(2026, 11, 31));
 
 const sections = [
   {
@@ -52,7 +52,7 @@ const sections = [
     title: t('This website'),
     body: [
       t(
-        'stylebot.dev has no ads or cookies. Cloudflare hosts it, keeps server logs and counts visits without identifying you.',
+        'stylebot.dev has no ads. Cloudflare hosts it, keeps server logs and counts visits without identifying you.',
       ),
     ],
   },
