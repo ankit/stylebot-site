@@ -2,15 +2,11 @@
   --height: min(100vw - 34px, clamp(356px, 54.5vw, 480px));
 
   position: relative;
-
-  @media (min-width: 560px) {
-    --height: clamp(300px, 88svh - 250px, 592px);
-  }
 }
 
 .before-after-window {
   @media (min-width: 560px) {
-    max-width: calc(var(--height) * 1842 / 1124);
+    max-width: var(--width-window);
     margin: 0 auto;
   }
 }

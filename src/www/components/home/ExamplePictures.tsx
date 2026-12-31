@@ -6,7 +6,7 @@ import './ExamplePictures.css';
 
 // The pictures' width: cropped at the sides on phones, then as wide as the
 // frame.
-const SIZES = '(max-width: 559px) 160vw, min(970px, 100vw)';
+const SIZES = '(max-width: 559px) 160vw, min(1050px, 100vw)';
 
 type Props = { example: Example; index: number; hidden: boolean; t: Translate };
 

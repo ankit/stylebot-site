@@ -4,7 +4,7 @@ import './EditorShot.css';
 
 const NARROW = '(max-width: 559px)';
 const NARROW_SIZES = 'calc(100vw - 34px)';
-const WIDE_SIZES = 'min(1132px, 100vw)';
+const WIDE_SIZES = 'min(1050px, 100vw)';
 
 type Props = { shot: Shot; hidden: boolean };
 

@@ -16,6 +16,7 @@
 
   --width-page: 1180px;
   --width-text: 720px;
+  --width-window: calc(clamp(300px, 92svh - 285px, 640px) * 1842 / 1124);
   --gutter: clamp(16px, 4vw, 24px);
   --space-section: clamp(56px, 6vw, 88px);
 

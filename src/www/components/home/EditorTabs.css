@@ -44,6 +44,11 @@
 
 .editor-tabs-window {
   margin-top: 18px;
+
+  @media (min-width: 560px) {
+    max-width: var(--width-window);
+    margin: 18px auto 0;
+  }
 }
 
 .editor-tabs-stage {
