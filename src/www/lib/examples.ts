@@ -142,7 +142,7 @@ const EXAMPLES: Array<ExampleSource> = [
     name: 'Github Terminal',
     style: { id: 17, slug: 'github-terminal' },
     crop: '0 0',
-    before: DARK_TOP,
+    before: DARK,
     after: DARK,
   },
   {
@@ -164,6 +164,16 @@ const EXAMPLES: Array<ExampleSource> = [
     crop: '50% 0',
     before: LIGHT,
     after: LIGHT,
+  },
+  {
+    key: 'command-line',
+    site: 'claude.ai',
+    siteName: 'Claude',
+    name: 'Command Line',
+    style: { id: 116, slug: 'command-line' },
+    crop: '75% 0',
+    before: LIGHT,
+    after: DARK,
   },
 ];
 
