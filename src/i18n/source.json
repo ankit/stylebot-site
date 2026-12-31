@@ -90,30 +90,6 @@
     ]
   },
   {
-    "text": "A dark mode that lets the movie posters stand out.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
-    "text": "A dark mode with a readable serif and fewer sidebars.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
-    "text": "A dark mode with serif titles and no Shorts.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
-    "text": "A grid of videos instead of a list, shown here in dark mode.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
     "text": "A moderator will take a look. Styles reported by several people are hidden until then.",
     "files": [
       "src/gallery/components/ReportDialog.tsx"
@@ -138,12 +114,6 @@
     ]
   },
   {
-    "text": "A purple Windows 95 look with stars.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
     "text": "A redesigned editor",
     "files": [
       "src/www/pages/[...lang]/releases/4.0.astro"
@@ -165,12 +135,6 @@
     "text": "A regular expression, here only the Reddit homepage. Start it with ^.",
     "files": [
       "src/www/pages/[...lang]/manual.astro"
-    ]
-  },
-  {
-    "text": "A terminal look, here in Kanagawa colors.",
-    "files": [
-      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -1475,12 +1439,6 @@
     ]
   },
   {
-    "text": "Laid out like a newspaper.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
     "text": "Language",
     "files": [
       "src/components/LanguageMenu.astro"
@@ -1873,12 +1831,6 @@
     ]
   },
   {
-    "text": "Pink backgrounds and buttons.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
     "text": "Point at something on a page and change it. Stylebot writes the CSS and loads it every time you come back. Free and open source for Chrome, Firefox, Safari and Edge.",
     "files": [
       "src/layouts/Base.astro",
@@ -2146,12 +2098,6 @@
     "text": "Restyle sites with your coding agent",
     "files": [
       "src/www/pages/[...lang]/cli.astro"
-    ]
-  },
-  {
-    "text": "Roomier text in a book serif, here in Catppuccin colors.",
-    "files": [
-      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -2430,18 +2376,6 @@
     "text": "Smoother loading animation",
     "files": [
       "src/www/pages/[...lang]/releases/3.2.astro"
-    ]
-  },
-  {
-    "text": "Soft greys with serif text and headings.",
-    "files": [
-      "src/www/lib/examples.ts"
-    ]
-  },
-  {
-    "text": "Softer colors, quieter photos and no right sidebar.",
-    "files": [
-      "src/www/lib/examples.ts"
     ]
   },
   {
@@ -3379,12 +3313,6 @@
     "note": "Links to the public page listing your styles.",
     "files": [
       "src/gallery/components/MyStyleList.tsx"
-    ]
-  },
-  {
-    "text": "Warm Gruvbox colors and serif headings.",
-    "files": [
-      "src/www/lib/examples.ts"
     ]
   },
   {

@@ -38,10 +38,7 @@ const { t } = Astro.locals;
 })}
 
 <script>
-  import { reducedMotion } from '@/lib/motion';
-
   const STEPS = 5;
-  const PLAY = [0, 350, 700, 1050, 1450];
 
   const button = document.querySelector<HTMLButtonElement>('.restyle')!;
   const word = button.querySelector<HTMLElement>('.restyle-cycle')!;
@@ -51,34 +48,11 @@ const { t } = Astro.locals;
   }
 
   let step = 0;
-  let timers: Array<number> = [];
-
-  function show(next: number) {
-    step = next;
-    word.dataset.step = String(step);
-  }
-
-  function stopPlaying() {
-    timers.forEach(clearTimeout);
-    timers = [];
-    delete word.dataset.playing;
-  }
 
   button.addEventListener('click', () => {
-    stopPlaying();
-    show((step + 1) % STEPS);
+    step = (step + 1) % STEPS;
+    word.dataset.step = String(step);
   });
-
-  if (!reducedMotion()) {
-    timers = PLAY.map((at, i) =>
-      window.setTimeout(() => {
-        const last = i === PLAY.length - 1;
-
-        word.toggleAttribute('data-playing', !last);
-        show(last ? 0 : i + 1);
-      }, 400 + at),
-    );
-  }
 </script>
 
 <style>
@@ -124,8 +98,7 @@ const { t } = Astro.locals;
   }
 
   .restyle:hover .restyle-cycle,
-  .restyle:focus-visible .restyle-cycle,
-  .restyle-cycle[data-playing] {
+  .restyle:focus-visible .restyle-cycle {
     outline-color: color-mix(in srgb, var(--accent) 45%, transparent);
   }
 

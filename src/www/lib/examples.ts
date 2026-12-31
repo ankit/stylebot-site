@@ -30,7 +30,6 @@ type ExampleSource = {
 
 export type Example = Omit<ExampleSource, 'before' | 'after' | 'style'> & {
   href: string;
-  description: string;
   before: Darkness & { picture: Picture; alt: string };
   after: Darkness & { picture: Picture; alt: string };
 };
@@ -168,21 +167,6 @@ const EXAMPLES: Array<ExampleSource> = [
   },
 ];
 
-const descriptions = (t: Translate): Record<string, string> => ({
-  wikipedia: t('A dark mode with a readable serif and fewer sidebars.'),
-  cosmic: t('A purple Windows 95 look with stars.'),
-  youtube: t('A grid of videos instead of a list, shown here in dark mode.'),
-  hn: t('Laid out like a newspaper.'),
-  gemini: t('Soft greys with serif text and headings.'),
-  claude: t('Roomier text in a book serif, here in Catppuccin colors.'),
-  calm: t('A dark mode with serif titles and no Shorts.'),
-  xkcd: t('Pink backgrounds and buttons.'),
-  reader: t('Warm Gruvbox colors and serif headings.'),
-  github: t('A terminal look, here in Kanagawa colors.'),
-  tomatoes: t('A dark mode that lets the movie posters stand out.'),
-  reddit: t('Softer colors, quieter photos and no right sidebar.'),
-});
-
 const files = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/home/examples/*.webp',
   { eager: true },
@@ -199,14 +183,11 @@ function shot(key: string, side: 'before' | 'after') {
  * The sites the homepage shows before and after a gallery style.
  */
 export function examples(locale: Locale, t: Translate) {
-  const described = descriptions(t);
-
   return Promise.all(
     EXAMPLES.map(
       async ({ style, before, after, ...example }): Promise<Example> => ({
         ...example,
         href: LINKS.gallery + styleHref(locale, style),
-        description: described[example.key],
         before: {
           ...before,
           picture: await shot(example.key, 'before'),

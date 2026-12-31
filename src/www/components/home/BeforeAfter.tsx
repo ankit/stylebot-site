@@ -3,6 +3,7 @@ import { useState } from 'preact/hooks';
 import BrowserFrame from '@/www/components/BrowserFrame';
 import SiteAddress from '@/www/components/SiteAddress';
 import { useExample } from '@/www/hooks/useExample';
+import { useIntro } from '@/www/hooks/useIntro';
 import { useSweep } from '@/www/hooks/useSweep';
 import { type Example } from '@/www/lib/examples';
 
@@ -22,8 +23,9 @@ type Props = { examples: Array<Example>; strings: Catalog };
  */
 export default function BeforeAfter({ examples, strings }: Props) {
   const t = translator(strings);
-  const { position, move, sweep } = useSweep();
+  const { position, move, sweep, peek } = useSweep();
   const { ref, shown, next, preload } = useExample(examples.length, sweep);
+  const skipIntro = useIntro(ref, peek);
   const [moved, setMoved] = useState(false);
 
   let className = 'before-after-pictures';
@@ -70,6 +72,7 @@ export default function BeforeAfter({ examples, strings }: Props) {
               value={position}
               aria-label={t('Drag to compare before and after')}
               onInput={(e) => {
+                skipIntro();
                 move(Number(e.currentTarget.value));
                 setMoved(true);
               }}
@@ -96,7 +99,13 @@ export default function BeforeAfter({ examples, strings }: Props) {
       </div>
 
       <div class="before-after-another">
-        <AnotherButton onClick={next} onReach={preload}>
+        <AnotherButton
+          onClick={() => {
+            skipIntro();
+            next();
+          }}
+          onReach={preload}
+        >
           {t('See another style')}
         </AnotherButton>
       </div>

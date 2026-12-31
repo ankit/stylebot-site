@@ -8,10 +8,10 @@ type Props = { example: Example; hidden: boolean; t: Translate };
 
 /**
  * Names an example's style, linking to it on the gallery. Screen readers also
- * hear its site, author and what it looks like.
+ * hear its site and author.
  */
 export default function ExampleStyle({ example, hidden, t }: Props) {
-  const { siteName, name, author, href, description } = example;
+  const { siteName, name, author, href } = example;
 
   return (
     <span class="example-style" hidden={hidden}>
@@ -19,9 +19,8 @@ export default function ExampleStyle({ example, hidden, t }: Props) {
       <a href={href} target="_blank" rel="noopener">
         {name} <span aria-hidden="true">↗</span>
       </a>
-      <span class="sr-only">
-        {author && ` ${t('by {author}', { author })}`}. {description}
-      </span>
+
+      {author && <span class="sr-only"> {t('by {author}', { author })}</span>}
     </span>
   );
 }
